@@ -12,7 +12,10 @@
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   const safeHtmlWithBdi = (value = '') => escapeHtml(value).replace(/&lt;bdi dir=&quot;ltr&quot;&gt;/g, '<bdi dir="ltr">').replace(/&lt;bdi&gt;/g, '<bdi>').replace(/&lt;\/bdi&gt;/g, '</bdi>');
   let lang = storageGet('faris_creative_language') === 'ar' ? 'ar' : 'en';
-  let theme = storageGet('faris_creative_theme') === 'light' ? 'light' : 'dark';
+  const storedTheme = storageGet('faris_creative_theme');
+  let theme = storedTheme === 'light' || storedTheme === 'dark'
+    ? storedTheme
+    : (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   let toastTimer = 0;
   let scrollQueued = false;
   let previousFocus = null;
@@ -41,7 +44,7 @@
     prompt: '<path d="M4 5h16v12h-9l-5 4v-4H4z"/><path d="m13 7 1.2 2.8L17 11l-2.8 1.2L13 15l-1.2-2.8L9 11l2.8-1.2L13 7Z"/>'
   };
   const techSvg = (label) => `<svg viewBox="0 0 24 24" aria-hidden="true">${techPaths[techKey(label)] || techPaths.prompt}</svg>`;
-  const techBadge = (label, variant = 'project') => `<span class="tech-badge ${variant}-tech-badge" data-tech="${techKey(label)}" tabindex="0"><bdi class="tech-label" dir="ltr">${escapeHtml(label)}</bdi><span class="tech-medallion" aria-hidden="true">${techSvg(label)}</span></span>`;
+  const techBadge = (label, variant = 'project') => `<span class="tech-badge ${variant}-tech-badge" data-tech="${techKey(label)}"><bdi class="tech-label" dir="ltr">${escapeHtml(label)}</bdi><span class="tech-medallion" aria-hidden="true">${techSvg(label)}</span></span>`;
 
   function applyLanguage(next = lang) {
     const activeSectionId = $('.nav-link.is-active')?.dataset.section;
@@ -516,11 +519,17 @@
       toggle.setAttribute('aria-label', text(opening ? 'nav.menuClose' : 'nav.menuOpen'));
       mobileNav.hidden = !opening;
     });
-    $$('.mobile-nav a').forEach((link) => link.addEventListener('click', () => {
+    const closeMobileNav = () => {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', text('nav.menuOpen'));
       mobileNav.hidden = true;
-    }));
+    };
+    $$('.mobile-nav a').forEach((link) => link.addEventListener('click', closeMobileNav));
+    document.addEventListener('pointerdown', (event) => {
+      if (mobileNav.hidden) return;
+      if (event.target.closest('#mobile-nav') || event.target.closest('#menu-toggle')) return;
+      closeMobileNav();
+    });
     $('#language-toggle').addEventListener('click', () => applyLanguage(lang === 'en' ? 'ar' : 'en'));
     $('#theme-toggle').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
     document.addEventListener('keydown', (event) => {
@@ -618,7 +627,14 @@
       pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
     };
     const onPointerLeave = () => { pointerX = 0; pointerY = 0; };
+    let running = false;
+    let stageVisible = true;
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
     const draw = (now) => {
+      if (!running) return;
       const t = (now - started) / 1000;
       smoothX += (pointerX - smoothX) * .07;
       smoothY += (pointerY - smoothY) * .07;
@@ -633,19 +649,33 @@
       frame = requestAnimationFrame(draw);
     };
     const start = () => {
-      cancelAnimationFrame(frame);
+      stop();
       if (reduceMotion.matches) {
         nodes.forEach(({ node }) => { node.style.transform = 'none'; });
         pointerX = pointerY = smoothX = smoothY = 0;
         return;
       }
+      if (!stageVisible) return;
       started = performance.now();
+      running = true;
       frame = requestAnimationFrame(draw);
     };
     stage.addEventListener('pointermove', onPointerMove);
     stage.addEventListener('pointerleave', onPointerLeave);
     reduceMotion.addEventListener?.('change', start);
-    start();
+    if ('IntersectionObserver' in window) {
+      stageVisible = false;
+      const stageObserver = new IntersectionObserver((entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        if (visible === stageVisible) return;
+        stageVisible = visible;
+        if (stageVisible) start();
+        else stop();
+      }, { threshold: 0.01 });
+      stageObserver.observe(stage);
+    } else {
+      start();
+    }
     $$('.magnetic').forEach((button) => {
       if (!matchMedia('(hover: hover) and (pointer: fine)').matches || reduceMotion.matches) return;
       button.addEventListener('pointermove', (event) => {

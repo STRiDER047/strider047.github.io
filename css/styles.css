@@ -1,9 +1,9 @@
-@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_ExtraBold.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Black.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
+﻿@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:Yamama;src:url('../assets/fonts/yamama/yamama_Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
 
 :root{
   color-scheme:dark;
@@ -573,3 +573,30 @@ html[dir="rtl"] .orbit-node-frontend{right:0;left:auto}
 .project-card:hover:not(:has(.tech-badge:hover,.tech-badge:focus-visible)) .tech-medallion{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition-delay:0ms}
 .project-card .badge-list.tech-badges{overflow:visible;row-gap:25px}
 @media(prefers-reduced-motion:reduce){.project-card .tech-badge,.project-card .tech-medallion{transition-duration:.01ms;transition-delay:0ms}}html[dir="rtl"] .sphere-pill-desc bdi{font-family:'Inter','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif!important;direction:ltr;unicode-bidi:isolate}
+
+/* ===== Audit fixes ===== */
+/* Keep project artwork on a dark stage in the light theme so preview labels stay legible. */
+html[data-theme="light"] .project-art{--text:#f3f2ee;--text-soft:#b9c1d2;--muted:#98a2b8;--blue:#8fb8f5;--blue-strong:#6aa0f2;--blue-glow:rgba(91,153,255,.26);--mint:#70e0bd;--line:rgba(255,255,255,.11);--line-strong:rgba(255,255,255,.19);--canvas:#11151d;border-color:rgba(255,255,255,.09);background:radial-gradient(ellipse at center,rgba(77,117,189,.15),rgba(19,24,34,.3) 70%);background-color:#11151d}
+html[data-theme="light"] .project-card--featured .project-art{border-color:rgba(161,192,244,.16);background:radial-gradient(ellipse at 54% 46%,rgba(76,122,201,.19),rgba(19,24,34,.24) 62%,rgba(15,17,24,.38));background-color:#11151d}
+html[data-theme="light"] .project-art::before{border-color:rgba(255,255,255,.04)}
+html[data-theme="light"] .car-text i{background:rgba(255,255,255,.17)}
+html[data-theme="light"] .car-text b{background:rgba(192,213,248,.4)}
+html[data-theme="light"] .chart-head span:last-child{color:#8fb8f5}
+html[data-theme="light"] .car-step i{background:#11151d}
+html[data-theme="light"] .project-art .car-step{color:#b9c1d2}
+
+/* Light theme hero sphere: translucent glass instead of a heavy grey blob. */
+html[data-theme="light"] .stage-core{border-color:rgba(29,95,189,.2);background:radial-gradient(circle at 45% 38%,rgba(255,255,255,.94),rgba(226,236,252,.86) 52%,rgba(205,220,244,.5) 76%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -22px 56px rgba(56,117,196,.1),0 26px 80px rgba(76,67,48,.14)}
+
+/* Mobile menu: near-opaque surface so links stay readable even without backdrop-filter. */
+.mobile-nav{background:rgba(15,18,26,.97);box-shadow:0 22px 60px rgba(0,0,0,.45)}
+html[data-theme="light"] .mobile-nav{background:rgba(248,245,239,.98);box-shadow:0 22px 60px rgba(44,36,20,.18)}
+
+/* Narrow phones: stack contact cards so the email address never breaks mid-word. */
+@media(max-width:375px){.contact-grid{grid-template-columns:1fr}.resume-card{grid-column:auto}}
+
+/* Standing-GPA trigger: 24px minimum touch target without changing its inline look. */
+.standing-value{min-height:24px}
+
+/* Latin contact values in Arabic mode use the Latin UI font, not the Arabic display serif fallback. */
+html[dir="rtl"] .contact-value bdi{font-family:var(--font-ui)!important}
