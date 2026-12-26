@@ -52,9 +52,12 @@
       'hero.snapshot.uniValue': 'Jazan University',
       'hero.snapshot.standingLabel': 'Standing',
       'hero.snapshot.standingValue': '4.37 / 5.00 GPA — Second-Class Honors',
+      'hero.snapshot.gpaValue': '4.37 / 5.00 GPA',
+      'hero.snapshot.honorsValue': 'Second-Class Honors',
       'hero.snapshot.recLabel': 'Recognition',
       'hero.snapshot.recValue': '5th Place — Graduation Projects Exhibition',
       'gpa.equivalentPrefix': '4.0 Scale Equivalent: ≈',
+      'gpa.infoAria': 'Show 4.0 scale equivalent',
 
       // Section 02 // PORTFOLIO
       'work.index': '02 // PORTFOLIO',
@@ -183,9 +186,12 @@
       'hero.snapshot.uniValue': 'جامعة جازان',
       'hero.snapshot.standingLabel': 'المعدل والتكريم',
       'hero.snapshot.standingValue': '4.37 / 5.00 — مرتبة الشرف الثانية',
+      'hero.snapshot.gpaValue': '4.37 / 5.00',
+      'hero.snapshot.honorsValue': 'مرتبة الشرف الثانية',
       'hero.snapshot.recLabel': 'التميز الأكاديمي',
       'hero.snapshot.recValue': 'المركز الخامس — معرض مشاريع التخرج',
       'gpa.equivalentPrefix': 'المعادل بمقياس 4.0: ≈',
+      'gpa.infoAria': 'عرض المعادل بمقياس 4.0',
 
       // Section 02 // PORTFOLIO
       'work.index': '02 // المعرض التقني',

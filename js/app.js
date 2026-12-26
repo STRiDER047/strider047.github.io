@@ -19,6 +19,8 @@
   let toastTimer = 0;
   let scrollQueued = false;
   let previousFocus = null;
+  let heroFocusRefresh = null;
+  let heroLayoutRefresh = null;
 
   const text = (key) => data.getText(key, lang);
   const iconArrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>';
@@ -80,6 +82,7 @@
     renderContactData();
     if (dialog?.open && currentProjectId) renderCase(currentProjectId);
     isolateArabicNumbers();
+    window.requestAnimationFrame(() => heroLayoutRefresh?.());
     if (preserveActivePosition && window.location.hash === `#${activeSectionId}`) {
       const shiftedTop = activeSection.getBoundingClientRect().top;
       window.scrollBy(0, shiftedTop - 112);
@@ -165,7 +168,7 @@
     theme = next === 'light' ? 'light' : 'dark';
     html.dataset.theme = theme;
     const metaTheme = $('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.content = theme === 'light' ? '#f3efe6' : '#090a0e';
+    if (metaTheme) metaTheme.content = theme === 'light' ? '#f4f0e8' : '#08070D';
     const themeButton = $('#theme-toggle');
     if (themeButton) themeButton.setAttribute('aria-pressed', String(theme === 'light'));
     storageSet('faris_creative_theme', theme);
@@ -462,8 +465,8 @@
         pill.parentElement?.classList.toggle('is-active', active);
         pill.setAttribute('aria-expanded', String(active));
       });
-      stage.classList.toggle('is-apps-focus', key === 'apps');
       stage.dataset.activeFocus = key;
+      heroFocusRefresh?.(key);
     };
     let resetTimer = 0;
     const resetWhenIdle = () => {
@@ -472,17 +475,57 @@
         const active = document.activeElement;
         const pointerTarget = document.querySelector('.role-pill:hover,.float-chip:hover');
         if (!controls.includes(active) && !pointerTarget) setFocus('');
-      }, 90);
+      }, 130);
     };
+    // Gentle one-pass auto-tour on first load (desktop + full motion only). Any real interaction stops it.
+    const tourKeys = ['ai', 'data', 'frontend', 'apps'].filter((k) => controls.some((c) => (c.dataset.focus || c.dataset.orbit) === k));
+    let tourTimer = 0;
+    let tourIndex = 0;
+    let tourDone = false;
+    let stageOnScreen = true;
+    const stopTour = () => {
+      if (tourDone) return;
+      tourDone = true;
+      window.clearTimeout(tourTimer);
+      if (controls.includes(document.activeElement) || document.querySelector('.role-pill:hover,.float-chip:hover')) return;
+      // Release a highlight that only the tour was holding.
+      if (tourKeys.includes(current)) { window.clearTimeout(resetTimer); setFocus(''); }
+    };
+    const runTour = () => {
+      if (tourDone) return;
+      if (controls.includes(document.activeElement) || document.querySelector('.role-pill:hover,.float-chip:hover')) { tourDone = true; return; }
+      if (!stageOnScreen) { tourTimer = window.setTimeout(runTour, 900); return; }
+      if (tourIndex >= tourKeys.length) { tourDone = true; setFocus(''); return; }
+      setFocus(tourKeys[tourIndex++]);
+      tourTimer = window.setTimeout(runTour, 3100);
+    };
+    const startTour = () => {
+      if (tourDone || !tourKeys.length) return;
+      if (!matchMedia('(min-width: 821px) and (hover: hover) and (pointer: fine)').matches) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (controls.includes(document.activeElement) || document.querySelector('.role-pill:hover,.float-chip:hover')) return;
+      tourTimer = window.setTimeout(runTour, 1500);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        stageOnScreen = entries.some((entry) => entry.isIntersecting);
+      }, { threshold: 0.15 }).observe(stage);
+    }
+    window.addEventListener('pointerdown', stopTour, { passive: true, once: true });
+    window.addEventListener('wheel', stopTour, { passive: true, once: true });
+    window.addEventListener('keydown', stopTour, { once: true });
+    window.addEventListener('touchstart', stopTour, { passive: true, once: true });
+    startTour();
     controls.forEach((control) => {
       const key = control.dataset.focus || control.dataset.orbit;
       let touchWasActive = false;
-      control.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') setFocus(key); });
-      control.addEventListener('pointerdown', (event) => { if (event.pointerType === 'touch') touchWasActive = current === key; });
+      control.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') { stopTour(); setFocus(key); } });
+      control.addEventListener('pointerdown', (event) => { stopTour(); if (event.pointerType === 'touch') touchWasActive = current === key; });
       control.addEventListener('pointerleave', resetWhenIdle);
-      control.addEventListener('focus', () => setFocus(key));
+      control.addEventListener('focus', () => { stopTour(); setFocus(key); });
       control.addEventListener('blur', resetWhenIdle);
       control.addEventListener('click', (event) => {
+        stopTour();
         if (!matchMedia('(hover: hover)').matches) {
           setFocus(event.detail === 0 ? key : touchWasActive ? '' : key);
           touchWasActive = false;
@@ -496,6 +539,12 @@
     if (!button) return;
     button.addEventListener('click', () => button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true')));
     button.addEventListener('blur', () => button.setAttribute('aria-expanded', 'false'));
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        event.stopPropagation();
+        button.setAttribute('aria-expanded', 'false');
+      }
+    });
     document.addEventListener('pointerdown', (event) => {
       if (!event.target.closest('.honor-meta')) button.setAttribute('aria-expanded', 'false');
     });
@@ -613,6 +662,69 @@
     const stage = $('#hero-stage');
     if (!stage) return;
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const orbWrap = $('.orb-wrap', stage);
+    const orbSphere = $('.orb-sphere', stage);
+    const connector = $('#hero-connector', stage);
+    const connLine = connector?.querySelector('.sc-line');
+    const connDot = connector?.querySelector('.sc-dot');
+    const connHalo = connector?.querySelector('.sc-halo');
+    const connGrad = connector?.querySelector('#sc-grad');
+    const connectorReady = Boolean(connector && connLine && connDot && connHalo && connGrad && orbSphere);
+    let connectorKey = '';
+    const updateConnector = () => {
+      if (!connectorReady) return;
+      const key = stage.dataset.activeFocus || '';
+      const chip = key ? $(`.float-chip[data-orbit="${key}"]`, stage) : null;
+      if (!key || !chip) {
+        connector.classList.remove('is-visible');
+        connectorKey = '';
+        return;
+      }
+      const sr = stage.getBoundingClientRect();
+      const orb = orbSphere.getBoundingClientRect();
+      const cr = chip.getBoundingClientRect();
+      if (!orb.width || !cr.width || !orb.height || !cr.height) {
+        connector.classList.remove('is-visible');
+        return;
+      }
+      const ocx = orb.left + orb.width / 2 - sr.left;
+      const ocy = orb.top + orb.height / 2 - sr.top;
+      const ccx = cr.left + cr.width / 2 - sr.left;
+      const ccy = cr.top + cr.height / 2 - sr.top;
+      const dx = ccx - ocx;
+      const dy = ccy - ocy;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const tc = Math.min(
+        Math.abs(ux) > 1e-3 ? (cr.width / 2) / Math.abs(ux) : 1e9,
+        Math.abs(uy) > 1e-3 ? (cr.height / 2) / Math.abs(uy) : 1e9
+      );
+      const x1 = ocx + ux * (orb.width / 2 + 14);
+      const y1 = ocy + uy * (orb.height / 2 + 14);
+      const x2 = ccx - ux * (tc + 7);
+      const y2 = ccy - uy * (tc + 7);
+      if (x2 * ux + y2 * uy < x1 * ux + y1 * uy) {
+        connector.classList.remove('is-visible');
+        return;
+      }
+      const set = (node, name, value) => node.setAttribute(name, value.toFixed(1));
+      set(connLine, 'x1', x1); set(connLine, 'y1', y1); set(connLine, 'x2', x2); set(connLine, 'y2', y2);
+      set(connGrad, 'x1', x1); set(connGrad, 'y1', y1); set(connGrad, 'x2', x2); set(connGrad, 'y2', y2);
+      set(connDot, 'cx', x1); set(connDot, 'cy', y1);
+      set(connHalo, 'cx', x1); set(connHalo, 'cy', y1);
+      if (connectorKey !== key) {
+        connectorKey = key;
+        connector.classList.remove('is-visible');
+        // Force a style flush so the beam fades in again when the focus changes.
+        void connector.getBoundingClientRect();
+      }
+      connector.classList.add('is-visible');
+    };
+    heroFocusRefresh = updateConnector;
+    heroLayoutRefresh = () => window.requestAnimationFrame(updateConnector);
+    window.addEventListener('resize', updateConnector, { passive: true });
+    stage.addEventListener('transitionend', updateConnector);
     const nodes = $$('.orbit-node', stage).map((node, index) => ({
       node, key: node.querySelector('.float-chip')?.dataset.orbit,
       ax: [5.5, 6.5, 4.5, 6][index], ay: [7, 5.5, 8.5, 6.5][index],
@@ -646,13 +758,17 @@
         item.y += (ty - item.y) * (locked ? .13 : .07);
         item.node.style.transform = `translate3d(${item.x.toFixed(2)}px,${item.y.toFixed(2)}px,0)`;
       });
+      if (orbWrap) orbWrap.style.transform = `translate3d(${(smoothX * -7).toFixed(2)}px,${(smoothY * -7).toFixed(2)}px,0)`;
+      updateConnector();
       frame = requestAnimationFrame(draw);
     };
     const start = () => {
       stop();
       if (reduceMotion.matches) {
         nodes.forEach(({ node }) => { node.style.transform = 'none'; });
+        if (orbWrap) orbWrap.style.transform = '';
         pointerX = pointerY = smoothX = smoothY = 0;
+        updateConnector();
         return;
       }
       if (!stageVisible) return;
