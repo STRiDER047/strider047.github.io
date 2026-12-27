@@ -46,9 +46,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=17">
-  <script defer src="./js/projects-data.js?v=17"></script>
-  <script defer src="./js/app.js?v=17"></script>
+  <link rel="stylesheet" href="./css/styles.css?v=39">
+  <script defer src="./js/projects-data.js?v=18"></script>
+  <script defer src="./js/app.js?v=31"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -101,7 +101,7 @@
     <section class="hero" id="home" aria-labelledby="hero-name">
       <div class="hero-glow" aria-hidden="true"></div>
 <div class="hero-aurora" aria-hidden="true">
-        <span class="ha-blob ha-a"></span><span class="ha-blob ha-b"></span><span class="ha-blob ha-c"></span>
+        <span class="ha-blob ha-a"></span><span class="ha-blob ha-c"></span>
         <svg class="ha-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
           <defs>
             <linearGradient id="ha-rib-1" x1="0" y1="0" x2="1" y2="1"><stop class="ha-s-violet ha-o-0" offset="0"/><stop class="ha-s-violet ha-o-1" offset=".3"/><stop class="ha-s-rose ha-o-2" offset=".52"/><stop class="ha-s-cyan ha-o-3" offset=".74"/><stop class="ha-s-violet ha-o-0" offset="1"/></linearGradient>
@@ -225,7 +225,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="page-width footer-inner"><span data-i18n="footer.copy">© 2026 Faris Yahya Ghazwani</span></div></footer>
+  <footer class="site-footer"><div class="grid-rise" aria-hidden="true"><canvas id="grid-rise-canvas"></canvas></div><div class="page-width footer-inner"><span data-i18n="footer.copy">© 2026 Faris Yahya Ghazwani</span></div></footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" data-i18n-aria="a11y.backToTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
@@ -239,5 +239,7 @@
     </article>
   </dialog>
 
+<script src="js/grid-rise.js"></script>
+<script src="js/aurora-bg.js"></script>
 </body>
 </html>

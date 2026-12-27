@@ -70,6 +70,10 @@
       'work.publicationAuthorsLabel': 'Authors (in order)',
       'work.viewPaper': 'View Paper (DOI)',
       'work.publicationRoleLabel': 'Contribution',
+      'work.awardTitle': '5th Place',
+      'work.awardCaption': 'Graduation Projects Exhibition · Jazan University 2026',
+      'work.certAria': 'View 5th Place Certificate (PDF)',
+      'work.certAlt': '5th Place certificate — Predictive Modelling of ICU Delirium, Jazan University Graduation Projects Exhibition 2025–2026',
 
       // Projects Card Copy
       'projects.icu.eyebrow': 'TEAM GRADUATION PROJECT // APPLIED ML',
@@ -207,6 +211,10 @@
       'work.publicationAuthorsLabel': 'المؤلفون (بالترتيب)',
       'work.viewPaper': 'عرض البحث (DOI)',
       'work.publicationRoleLabel': 'المساهمة',
+      'work.awardTitle': 'المركز الخامس',
+      'work.awardCaption': 'معرض مشاريع التخرج · جامعة جازان 2026',
+      'work.certAria': 'عرض شهادة المركز الخامس (PDF)',
+      'work.certAlt': 'شهادة المركز الخامس — النمذجة التنبؤية لمخاطر الهذيان في العناية المركزة، معرض مشاريع تخرج جامعة جازان 2025–2026',
 
       // Projects Card Copy
       'projects.icu.eyebrow': 'مشروع تخرج جماعي // تعلم الآلة التطبيقي',

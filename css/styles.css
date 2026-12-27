@@ -28,7 +28,7 @@ svg{display:block}img,svg{max-width:100%}
 .ambient-one{inset:-24vw auto auto -20vw;background:radial-gradient(circle at 55% 50%,#4568bd 0,rgba(41,83,175,.5) 24%,transparent 68%)}
 .ambient-two{inset:12vw -28vw auto auto;background:radial-gradient(circle at 45% 50%,#516fbc 0,rgba(35,73,147,.55) 26%,transparent 70%);animation-delay:-11s}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
-.hero-glow{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 71% 46%,rgba(67,111,202,.14),transparent 39%),linear-gradient(180deg,transparent 72%,var(--canvas) 100%)}
+.hero-glow{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 71% 46%,rgba(67,111,202,.14),transparent 39%)}
 .site-header{position:fixed;inset:0 0 auto;z-index:20;padding:18px 24px;pointer-events:none}
 .nav-shell{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1140px,100%);min-height:var(--nav-height);margin-inline:auto;padding:8px 12px 8px 16px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--nav-shadow),inset 0 1px 0 rgba(255,255,255,.12);direction:ltr;pointer-events:auto;transition:width .42s var(--ease),min-height .42s var(--ease),border-radius .42s var(--ease),background .35s ease,transform .42s var(--ease)}
 .nav-shell::before{content:"";position:absolute;inset:0 18px auto;height:1px;border-radius:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);pointer-events:none}
@@ -533,7 +533,7 @@ html[dir="rtl"] .contact-value bdi{font-family:var(--font-ui)!important}
 .hero-aurora{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate}
 .ha-blob{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen;pointer-events:none}
 .ha-a{width:700px;height:580px;right:1%;top:-12%;background:radial-gradient(circle at 50% 50%,#b58cff,transparent 65%);opacity:.3;animation:ha-breathe 14s ease-in-out infinite}
-.ha-b{width:560px;height:560px;left:-10%;bottom:-18%;background:radial-gradient(circle at 50% 50%,#ff7ab6,transparent 68%);opacity:.2;animation:ha-breathe 18s ease-in-out -6s infinite}
+/* .ha-b (rose blob at hero bottom-left) removed: it bled past the hero into Work and left a visible pink seam. */
 .ha-c{width:460px;height:460px;left:38%;top:36%;background:radial-gradient(circle at 50% 50%,#4cd9f0,transparent 64%);opacity:.13;animation:ha-breathe 16s ease-in-out -11s infinite}
 .ha-ribbons{position:absolute;inset:0;width:100%;height:100%}
 .ha-mix{mix-blend-mode:screen}
@@ -665,7 +665,12 @@ html[dir="rtl"] .contact-value bdi{font-family:var(--font-ui)!important}
   .sc-line{stroke-dasharray:2 6}
 }
 /* Galaxy pass 2: fade aurora cleanly at the hero edge; Laser Frame case-study CTA. */
-.hero-aurora{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)}
+/* Hero fade into Projects: the aurora box extends 30vh below the hero; its mask holds through the hero and first ~60% of the extension, then fades over the last 40% (12vh). Ribbons and vignette stay hero-sized and keep their original fade; blobs keep their hero position (the rose blob now bridges into the fade zone). */
+.hero-aurora{inset:0 0 -30vh 0;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 12vh),transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 12vh),transparent 100%)}
+.hero-aurora .ha-ribbons{inset:0 0 30vh 0;height:calc(100% - 30vh);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)}
+.hero-aurora .ha-vignette{inset:0 0 30vh 0;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%)}
+.hero-aurora .ha-a{top:calc(-12% + 3.6vh)}
+.hero-aurora .ha-c{top:calc(36% - 10.8vh)}
 .ha-vignette{background:linear-gradient(90deg,var(--canvas) 0%,color-mix(in srgb,var(--canvas) 88%,transparent) 30%,color-mix(in srgb,var(--canvas) 40%,transparent) 52%,transparent 72%)}
 .text-action.case-action{position:relative;isolation:isolate;min-height:44px;padding:0 15px;border:1px solid rgba(181,140,255,.35);border-radius:10px;background:rgba(10,8,18,.72);color:#f5f1ff;text-transform:uppercase;letter-spacing:.08em;font-size:.71rem;box-shadow:inset 0 0 0 1px rgba(181,140,255,.1),0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .text-action.case-action:hover,.text-action.case-action:focus-visible{border-color:rgba(181,140,255,.55);background:rgba(10,8,18,.78);color:#fff;box-shadow:inset 0 0 0 1px rgba(181,140,255,.18),0 14px 42px rgba(181,140,255,.26),0 10px 30px rgba(0,0,0,.35)}
@@ -721,12 +726,14 @@ html[dir="rtl"] .pub-title{line-height:1.55;letter-spacing:normal}
 
 /* ===== Phase 3 cleanup: one edgeless nebula field + sparse stars, no panels/borders ===== */
 /* Huge blurred violet/rose/blue blobs already drift via .ambient; scroll adds a gentle hue drift. */
-.ambient{width:64vw;height:64vw;max-width:960px;max-height:960px;opacity:.17;filter:blur(120px) hue-rotate(var(--world-hue,0deg))}
+.ambient{width:64vw;height:64vw;max-width:960px;max-height:960px;opacity:calc(.17 - .05 * var(--hero-depth,0));filter:blur(120px) hue-rotate(var(--world-hue,0deg))}
+.ambient-two{inset-block-start:calc(100vh - 24vw);inset-block-start:calc(100svh - 24vw);inset-block-end:auto;inset-inline-start:auto;inset-inline-end:-28vw}
 .ambient-three{inset:auto auto -24vw -16vw;opacity:.13;color:#7b96ff}
 /* Sparse fixed starfield (tiny dots only; no container, no edges), drifts a touch with scroll. */
-.starfield{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;background-repeat:no-repeat;background-position:0 calc(var(--world-shift,0px) * -.18);background-image:radial-gradient(1.4px 1.4px at 6% 12%,rgba(226,214,255,.7),transparent 100%),radial-gradient(1px 1px at 18% 34%,rgba(244,242,252,.5),transparent 100%),radial-gradient(1.7px 1.7px at 27% 8%,rgba(201,173,255,.6),transparent 100%),radial-gradient(1px 1px at 36% 51%,rgba(244,242,252,.42),transparent 100%),radial-gradient(1.3px 1.3px at 44% 22%,rgba(255,196,224,.5),transparent 100%),radial-gradient(1px 1px at 52% 67%,rgba(226,214,255,.45),transparent 100%),radial-gradient(1.5px 1.5px at 61% 31%,rgba(201,173,255,.58),transparent 100%),radial-gradient(1px 1px at 68% 14%,rgba(244,242,252,.38),transparent 100%),radial-gradient(1.2px 1.2px at 74% 49%,rgba(186,204,255,.55),transparent 100%),radial-gradient(1px 1px at 81% 77%,rgba(244,242,252,.4),transparent 100%),radial-gradient(1.6px 1.6px at 88% 24%,rgba(226,214,255,.6),transparent 100%),radial-gradient(1px 1px at 93% 58%,rgba(201,173,255,.45),transparent 100%),radial-gradient(1.2px 1.2px at 12% 81%,rgba(186,204,255,.42),transparent 100%),radial-gradient(1px 1px at 31% 89%,rgba(244,242,252,.34),transparent 100%),radial-gradient(1.3px 1.3px at 57% 92%,rgba(201,173,255,.44),transparent 100%),radial-gradient(1px 1px at 77% 94%,rgba(244,242,252,.32),transparent 100%)}
+.starfield{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:calc(.55 - .1 * var(--hero-depth,0));background-repeat:no-repeat;background-position:0 calc(var(--world-shift,0px) * -.18);background-image:radial-gradient(1.4px 1.4px at 6% 12%,rgba(226,214,255,.7),transparent 100%),radial-gradient(1px 1px at 18% 34%,rgba(244,242,252,.5),transparent 100%),radial-gradient(1.7px 1.7px at 27% 8%,rgba(201,173,255,.6),transparent 100%),radial-gradient(1px 1px at 36% 51%,rgba(244,242,252,.42),transparent 100%),radial-gradient(1.3px 1.3px at 44% 22%,rgba(255,196,224,.5),transparent 100%),radial-gradient(1px 1px at 52% 67%,rgba(226,214,255,.45),transparent 100%),radial-gradient(1.5px 1.5px at 61% 31%,rgba(201,173,255,.58),transparent 100%),radial-gradient(1px 1px at 68% 14%,rgba(244,242,252,.38),transparent 100%),radial-gradient(1.2px 1.2px at 74% 49%,rgba(186,204,255,.55),transparent 100%),radial-gradient(1px 1px at 81% 77%,rgba(244,242,252,.4),transparent 100%),radial-gradient(1.6px 1.6px at 88% 24%,rgba(226,214,255,.6),transparent 100%),radial-gradient(1px 1px at 93% 58%,rgba(201,173,255,.45),transparent 100%),radial-gradient(1.2px 1.2px at 12% 81%,rgba(186,204,255,.42),transparent 100%),radial-gradient(1px 1px at 31% 89%,rgba(244,242,252,.34),transparent 100%),radial-gradient(1.3px 1.3px at 57% 92%,rgba(201,173,255,.44),transparent 100%),radial-gradient(1px 1px at 77% 94%,rgba(244,242,252,.32),transparent 100%)}
 /* Subtle local accent borders on glass cards; :where keeps hover styles in control. */
 .work-section{--section-accent:var(--violet)}
+@media(min-width:821px){.work-section{padding-block-start:clamp(56px,7vh,88px)}}
 .skills-section{--section-accent:var(--galaxy-cyan)}
 .story-section{--section-accent:var(--galaxy-rose)}
 .contact-section{--section-accent:var(--galaxy-gold)}
@@ -735,3 +742,258 @@ html[dir="rtl"] .pub-title{line-height:1.55;letter-spacing:normal}
   .ambient{filter:blur(120px) hue-rotate(0deg)!important}
   .starfield{background-position:0 0}
 }
+
+/* ===== One light: Work resting glass (kept), below-hero rhythm, Skills editorial rows ===== */
+.work-section{--sheen-x:86%}
+html[dir="rtl"] .work-section{--sheen-x:14%}
+/* Below-hero vertical rhythm (kept from Step A; Skills is set to 96px in its own block below). */
+.section{padding-block:73px}
+@media(min-width:821px){
+  .work-section{padding-block-start:clamp(34px,4.3vh,54px)}
+  .story-section{padding-block-start:43px}
+  .contact-section{padding-block:66px 74px}
+}
+@media(max-width:820px){.section{padding-block:54px}}
+@media(max-width:620px){.section{padding-block:45px}}
+/* Resting glass: accent sheen enters from the section's light direction, behind all content. */
+.work-section :where(.project-card){background:radial-gradient(ellipse 74% 58% at var(--sheen-x) 0%,color-mix(in srgb,var(--section-accent) 17%,transparent) 0%,color-mix(in srgb,var(--section-accent) 5%,transparent) 42%,transparent 72%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.024) 42%,rgba(255,255,255,.012)),rgba(18,15,30,.54);border-color:color-mix(in srgb,var(--section-accent) 24%,var(--line));box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px 0 color-mix(in srgb,var(--section-accent) 26%,rgba(255,255,255,.18))}
+/* Publication card keeps its approved Phase 1 tint layers; add the resting sheen layer + accent border. */
+.work-section .project-card.publication-card{background:radial-gradient(ellipse 74% 58% at var(--sheen-x) 0%,color-mix(in srgb,var(--section-accent) 17%,transparent) 0%,color-mix(in srgb,var(--section-accent) 5%,transparent) 42%,transparent 72%),linear-gradient(150deg,color-mix(in srgb,var(--violet) 12%,rgba(255,255,255,.055)),rgba(255,255,255,.018) 46%,rgba(255,255,255,.008)),rgba(18,15,30,.6);border-color:color-mix(in srgb,var(--section-accent) 24%,var(--line))}
+.work-section .project-card--featured .project-art{box-shadow:0 18px 60px color-mix(in srgb,var(--violet) 12%,transparent)}
+
+/* ===== Step 1: Skills section as one editorial panel of 3 rows (Skills only; CSS-only, no template change) ===== */
+.skills-section{padding-block:96px}
+.skills-section .skill-grid{display:block;padding:0;background:#100e1a;border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;-webkit-backdrop-filter:none;backdrop-filter:none}
+.skill-grid > .skill-card{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr) auto;grid-template-areas:"icon tags num" "head tags num" "title tags num";align-items:center;column-gap:32px;row-gap:8px;min-width:0;min-height:0;padding:28px 32px;border:0;border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;overflow:visible;isolation:auto;transform:none;transition:background-color .25s ease,opacity .75s var(--ease),transform .75s var(--ease)}
+.skill-grid > .skill-card + .skill-card{border-block-start:1px solid rgba(255,255,255,.07)}
+.skill-grid > .skill-card:hover,.skill-grid > .skill-card:focus-within{background:rgba(255,255,255,.025);transform:none;border-color:transparent;box-shadow:none}
+.skill-grid > .skill-card .skill-sheen{display:none!important}
+.skill-grid > .skill-card .skill-top{grid-area:icon;justify-content:flex-start;align-self:end;margin:0}
+.skill-grid > .skill-card .skill-top svg{width:20px;height:20px;stroke:var(--violet);stroke-width:1.4;opacity:1;transition:none}
+.skill-grid > .skill-card:hover .skill-top svg{transform:none}
+.skill-grid > .skill-card .skill-heading-row{display:contents}
+.skill-grid > .skill-card .skill-heading-row .section-kicker{grid-area:head;min-width:0;margin:0;color:#948eab;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:.14em;text-align:start;text-transform:uppercase}
+.skill-grid > .skill-card .skill-number{grid-area:num;align-self:start;justify-self:end;margin:0;color:#948eab;font-size:12px;font-weight:500;line-height:1;letter-spacing:.1em}
+.skill-grid > .skill-card h3{grid-area:title;max-width:none;margin:0;color:#f4f2fc;font-size:20px;font-weight:600!important;line-height:1.3;letter-spacing:-.025em}
+html[dir="rtl"] .skill-grid > .skill-card h3{line-height:1.5;letter-spacing:normal}
+.skill-grid > .skill-card .skill-tags{grid-area:tags;align-self:center;gap:8px}
+.skill-grid > .skill-card .skill-tag{gap:8px;min-width:0;min-height:0;padding:8px 12px;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:rgba(255,255,255,.03);box-shadow:none;color:#c3bdd6;font-family:var(--font-mono);font-size:13.5px;line-height:1.25;cursor:default;transform:none;transition:border-color .25s ease,background-color .25s ease}
+.skill-grid > .skill-card .skill-logo{display:grid;place-items:center;width:16px;height:16px;flex:none;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tech,#c3bdd6);transition:none}
+.skill-grid > .skill-card .skill-logo svg{width:16px;height:16px}
+.skill-grid > .skill-card .skill-tag:is(:hover,:focus-visible){border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.03);color:#c3bdd6;box-shadow:none;transform:none}
+.skill-grid > .skill-card .skill-tag:is(:hover,:focus-visible) .skill-logo{transform:none;box-shadow:none}
+/* Existing reveal mechanism, rows rise with a small stagger via --reveal-delay. */
+.skill-grid > .skill-card:nth-child(2){--reveal-delay:70ms}
+.skill-grid > .skill-card:nth-child(3){--reveal-delay:140ms}
+@media(max-width:720px){
+  .skill-grid > .skill-card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"icon num" "head num" "title num" "tags tags";column-gap:16px;padding:22px 20px}
+  .skill-grid > .skill-card .skill-tags{margin-block-start:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .skill-grid > .skill-card,.skill-grid > .skill-card .skill-tag{transition:none}
+}
+
+/* === PROTOTYPE: One light, quiet rooms — Work section (Astra, 2026-12-26) === */
+body .work-section{padding-block:96px}
+body .work-section .section-heading{padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+body .work-section .section-kicker{color:#948eab}
+body .work-section .section-heading h2{font-size:clamp(2rem,3.4vw,2.75rem);letter-spacing:-.04em}
+body .work-section .project-card{background:#100e1a;background-image:none;border:1px solid rgba(255,255,255,.08);border-radius:20px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);padding:34px 36px}
+body .work-section .project-card::before{display:none}
+body .work-section .project-eyebrow{color:#948eab}
+body .work-section .eyebrow-dot{background:#b58cff;box-shadow:none}
+body .work-section .project-title{font-size:clamp(1.55rem,2.4vw,2.1rem);letter-spacing:-.04em}
+body .work-section .project-description{color:#c3bdd6;max-width:62ch}
+body .work-section .project-meta{color:#948eab}
+body .work-section .project-art{background:#0b0914;background-image:none;border:1px solid rgba(255,255,255,.07);border-radius:16px;box-shadow:none}
+body .work-section .art-grid{display:none}
+body .work-section .factor-fill{background:linear-gradient(90deg,#8e63f5,#b58cff)}
+body .work-section .badge-list .badge,body .work-section .tech-badges>*{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:10px;color:#c3bdd6;box-shadow:none}
+body .work-section .publication-card{border-inline-start:2px solid rgba(255,197,107,.6)}
+body .work-section .pub-badge{color:#ffc56b;border:1px solid rgba(255,197,107,.45);background:rgba(255,197,107,.06);box-shadow:none}
+body .work-section .pub-link{border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.03);box-shadow:none}
+body .work-section .pub-link-doi{border-color:rgba(255,197,107,.45);color:#ffc56b}
+
+/* PROTOTYPE iter2: featured card structure — evidence rail instead of fake art */
+body .work-section .project-card--featured{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:44px;align-items:start}
+body .work-section .project-card--featured .project-art{display:none}
+body .work-section .project-card--featured .project-footer{border-inline-start:1px solid rgba(255,255,255,.08);padding-inline-start:32px;display:flex;flex-direction:column;gap:20px;align-self:stretch;justify-content:center}
+body .work-section .project-card--featured .project-meta{display:block;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;line-height:1.9;color:#c3bdd6}
+body .work-section .publication-card .pub-summary{max-width:78ch}
+body .work-section .project-card--rental .project-title,body .work-section .project-card--albir .project-title{font-size:1.6rem}
+@media (max-width:820px){body .work-section .project-card--featured{grid-template-columns:1fr}body .work-section .project-card--featured .project-footer{border-inline-start:0;padding-inline-start:0;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}}
+body .work-section .project-card{min-height:unset}
+
+/* PROTOTYPE iter4: owner button identity back + typographic evidence moment */
+body .work-section .project-card--featured .project-meta{display:none}
+body .work-section .project-card--featured .project-footer::before{content:"5th";font-family:var(--font-heading);font-size:4.6rem;font-weight:800;line-height:1;letter-spacing:-.04em;background:linear-gradient(180deg,#ffd9a0,#ffc56b 55%,#c98a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+body .work-section .project-card--featured .project-footer::after{content:"GRADUATION PROJECTS EXHIBITION · JAZAN UNIVERSITY 2026";order:-1;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;line-height:1.9;color:#948eab;max-width:24ch}
+body .work-section .project-card--featured .project-footer{justify-content:flex-start;gap:16px}
+body .work-section .project-card--featured .badge-list{margin-top:6px}
+body .work-section .pub-link-doi{font-family:var(--font-mono);font-size:.95rem;padding:12px 16px}
+body .work-section .project-card--rental,body .work-section .project-card--albir{display:flex;flex-direction:column}
+body .work-section .project-card--rental .project-art,body .work-section .project-card--albir .project-art{min-height:0;height:196px;flex:none;margin-block:18px 0}
+body .work-section .project-card--rental .project-footer,body .work-section .project-card--albir .project-footer{margin-top:20px}
+body .work-section .project-card--featured{grid-template-rows:auto;align-items:stretch}
+body .work-section .project-card--featured .project-footer{justify-content:center}
+body .work-section .project-card--featured .project-footer::after{max-width:none;letter-spacing:.12em}
+body .work-section .publication-card::before,body .work-section .publication-card::after{display:none!important}
+
+/* PROTOTYPE iter5: owner's own language — star glow, dock glass, nebula through cards */
+body .work-section .project-card,body .skills-section .skill-grid{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.018)),rgba(10,9,18,.46);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+body .work-section .project-card--featured .project-footer::before{content:"★ 5th";filter:drop-shadow(0 0 10px rgba(251,191,36,.55)) drop-shadow(0 0 26px rgba(245,158,11,.35))}
+body .work-section .project-card--featured{border-color:rgba(245,158,11,.30);box-shadow:0 0 0 1px rgba(251,191,36,.08),0 14px 44px rgba(245,158,11,.07),inset 0 1px 0 rgba(255,255,255,.07)}
+body .skills-section .skill-tag{transition:border-color .25s,box-shadow .25s,background .25s,transform .25s}
+body .skills-section .skill-card:hover .skill-tag{border-color:rgba(181,140,255,.28)}
+body .skills-section .skill-tag:hover{border-color:rgba(181,140,255,.75);background:rgba(181,140,255,.12);box-shadow:0 0 0 1px rgba(181,140,255,.25),0 6px 22px rgba(139,92,246,.35);transform:translateY(-1px)}
+body .skills-section .skill-tag:hover .skill-logo{filter:drop-shadow(0 0 6px rgba(181,140,255,.8))}
+
+/* PROTOTYPE iter6: dashed connector beam visible in every orb-card state, like Web */
+body .hero .sc-line{stroke-width:2.2;stroke-dasharray:3 7;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 14px var(--accent))}
+body .hero .sc-stop-a{stop-opacity:1}
+body .hero .sc-stop-b{stop-opacity:.75}
+body .hero .sc-stop-c{stop-opacity:.25}
+body .hero .sc-dot{filter:drop-shadow(0 0 8px var(--accent)) drop-shadow(0 0 18px var(--accent))}
+body .hero .sc-halo{stroke-opacity:.6;stroke-width:1.4}
+body .hero .sc-line{fill:none}
+body .hero .stage-connector{z-index:40;pointer-events:none}
+
+/* PROTOTYPE iter8: Background + Contact in dock glass, star language, slimmer nav */
+body .story-section,body .contact-section{padding-block:96px}
+body .story-section .section-heading{padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+body .story-section .section-kicker,body .contact-section .section-kicker{color:#948eab}
+body .story-section .section-heading h2{font-size:clamp(2rem,3.4vw,2.75rem);letter-spacing:-.04em}
+body .story-section .story-card,body .contact-section .contact-card{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.018)),rgba(10,9,18,.46);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+body .story-section .story-award{border:1px solid rgba(245,158,11,.30);box-shadow:0 0 0 1px rgba(251,191,36,.06),0 10px 34px rgba(245,158,11,.06)}
+body .story-section .award-mark svg{filter:drop-shadow(0 0 6px rgba(251,191,36,.55)) drop-shadow(0 0 14px rgba(245,158,11,.35))}
+body .story-section .award-mark svg path{fill:#FBBF24;stroke:#F59E0B}
+body .contact-section .contact-card{min-height:0;padding:20px 22px;transition:border-color .25s,box-shadow .25s,transform .25s}
+body .contact-section .contact-card:hover{border-color:rgba(181,140,255,.55);box-shadow:0 0 0 1px rgba(181,140,255,.18),0 14px 40px rgba(139,92,246,.22);transform:translateY(-2px)}
+body .contact-section .email-card{border-inline-start:2px solid rgba(181,140,255,.65)}
+body .nav-shell{padding-block:6px;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(10,9,18,.42);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+
+/* PROTOTYPE iter9: dashed orbit rings light up in accent when a card is active (CSS-only until JS arc lands) */
+body .hero .stage-orbit{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 34%,transparent);transition:border-color .4s}
+body .hero:has(.float-chip.is-expanded) .stage-orbit{border-color:color-mix(in srgb,var(--accent) 72%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 22%,transparent),inset 0 0 42px color-mix(in srgb,var(--accent) 10%,transparent)}
+body .hero:has(.float-chip.is-expanded) .orbit-two{border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
+
+/* Step-back for active orb card: leaves gap for straight dashed connector without moving idle positions */
+body .hero .orbit-node{transition:transform .45s cubic-bezier(.22,1,.36,1),translate .45s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+body .hero .orbit-node-ai.is-active{translate:-18px -52px}
+body .hero .orbit-node-data.is-active{translate:58px -88px}
+body .hero .orbit-node-frontend.is-active{translate:-26px 68px}
+body .hero .orbit-node-apps.is-active{translate:0 0}
+html[dir="rtl"] body .hero .orbit-node-ai.is-active{translate:18px -52px}
+html[dir="rtl"] body .hero .orbit-node-data.is-active{translate:-58px -88px}
+html[dir="rtl"] body .hero .orbit-node-frontend.is-active{translate:26px 68px}
+html[dir="rtl"] body .hero .orbit-node-apps.is-active{translate:0 0}
+@media(prefers-reduced-motion:reduce){body .hero .orbit-node{transition:none!important}}
+
+@media(max-width:620px){
+body .hero .orbit-node-ai.is-active{translate:-10px -26px}
+body .hero .orbit-node-data.is-active{translate:10px -26px}
+body .hero .orbit-node-frontend.is-active{translate:-10px 26px}
+html[dir="rtl"] body .hero .orbit-node-ai.is-active{translate:10px -26px}
+html[dir="rtl"] body .hero .orbit-node-data.is-active{translate:-10px -26px}
+html[dir="rtl"] body .hero .orbit-node-frontend.is-active{translate:10px 26px}
+}
+
+/* PROTOTYPE iter11: richer frontend amber + web rose */
+body .hero .hero-stage[data-active-focus="frontend"]{--accent:#ffb454;--accent2:#e8890c;--orb-accent:#ffb454;--orb-accent2:#e8890c}
+body .hero .hero-stage[data-active-focus="apps"]{--accent:#f472b6;--accent2:#db2777;--orb-accent:#f472b6;--orb-accent2:#db2777}
+
+/* PROTOTYPE iter12: remaining tasks — badges left, laser hover-only, contact colors, Al-Bir tilt */
+body .work-section .project-card--featured .project-footer{display:contents}
+body .work-section .project-card--featured .badge-list{grid-column:1;grid-row:2;margin-top:26px;gap:8px;padding:0;align-content:start}
+body .work-section .project-card--featured .project-actions{grid-column:1;grid-row:3;margin-top:22px}
+body .work-section .project-card--featured .project-card-copy{grid-column:1;grid-row:1}
+body .work-section .tech-badge{transition:border-color .25s,box-shadow .25s,background .25s}
+body .work-section .tech-badge:hover{border-color:rgba(181,140,255,.7);background:rgba(181,140,255,.10);box-shadow:0 0 0 1px rgba(181,140,255,.22),0 6px 20px rgba(139,92,246,.30)}
+body .work-section .text-action.case-action::before{animation:none}
+body .work-section .text-action.case-action:hover::before,body .work-section .text-action.case-action:focus-visible::before{animation:spin-border 2.8s linear infinite}
+body .contact-section .contact-card{border-color:rgba(255,255,255,.09)}
+body .contact-section .platform-icon{color:#948eab}
+body .contact-section .contact-card:hover .platform-icon{color:#b58cff}
+body .contact-section .contact-label{color:#948eab}
+body .story-section .training-graphic{transform:perspective(700px) rotateY(-6deg) rotateX(2deg);transform-origin:center;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+body .story-section .training-card:hover .training-graphic{transform:perspective(700px) rotateY(-2deg) rotateX(0deg) translateY(-4px)}
+@media (max-width:820px){body .work-section .project-card--featured .badge-list,body .work-section .project-card--featured .project-actions{grid-column:1}}
+
+/* PROTOTYPE iter13: phone hover alive like resume, representative orb colors, laser on card hover */
+body .contact-section .phone-card:is(:hover,:focus-visible){border-color:rgba(167,139,250,.55);background:linear-gradient(150deg,rgba(167,139,250,.16),rgba(167,139,250,.05)),rgba(10,9,18,.46);box-shadow:0 0 0 1px rgba(167,139,250,.20),0 16px 44px rgba(139,92,246,.30),inset 0 1px 0 rgba(255,255,255,.14)}
+body .contact-section .phone-card:is(:hover,:focus-visible) .platform-icon{color:#c4b5fd;filter:drop-shadow(0 0 8px rgba(167,139,250,.8))}
+body .hero .hero-stage[data-active-focus="frontend"]{--accent:#ff7a45;--accent2:#e85d26;--orb-accent:#ff7a45;--orb-accent2:#e85d26}
+body .hero .hero-stage[data-active-focus="apps"]{--accent:#2dd4bf;--accent2:#0d9488;--orb-accent:#2dd4bf;--orb-accent2:#0d9488}
+body .work-section .project-card:hover .text-action.case-action::before,body .work-section .project-card:focus-within .text-action.case-action::before{animation:spin-border 2.8s linear infinite}
+
+/* PROTOTYPE iter15: each contact card its own living color, resume recipe */
+body .contact-section .contact-card{transition:border-color .3s,background .3s,box-shadow .3s,transform .3s}
+body .contact-section .email-card:is(:hover,:focus-visible){border-color:rgba(167,139,250,.6);background:linear-gradient(150deg,rgba(167,139,250,.18),rgba(167,139,250,.05)),rgba(10,9,18,.46);box-shadow:0 0 0 1px rgba(167,139,250,.22),0 16px 44px rgba(139,92,246,.32),inset 0 1px 0 rgba(255,255,255,.14)}
+body .contact-section .email-card:is(:hover,:focus-visible) .platform-icon{color:#c4b5fd;filter:drop-shadow(0 0 8px rgba(167,139,250,.85))}
+body .contact-section .phone-card:is(:hover,:focus-visible){border-color:rgba(52,211,153,.6);background:linear-gradient(150deg,rgba(52,211,153,.18),rgba(52,211,153,.05)),rgba(10,9,18,.46);box-shadow:0 0 0 1px rgba(52,211,153,.22),0 16px 44px rgba(16,185,129,.32),inset 0 1px 0 rgba(255,255,255,.14)}
+body .contact-section .phone-card:is(:hover,:focus-visible) .platform-icon{color:#6ee7b7;filter:drop-shadow(0 0 8px rgba(52,211,153,.85))}
+body .contact-section #contact-linkedin:is(:hover,:focus-visible){border-color:rgba(56,189,248,.6);background:linear-gradient(150deg,rgba(56,189,248,.18),rgba(10,102,194,.08)),rgba(10,9,18,.46);box-shadow:0 0 0 1px rgba(56,189,248,.22),0 16px 44px rgba(10,102,194,.38),inset 0 1px 0 rgba(255,255,255,.14)}
+body .contact-section #contact-linkedin:is(:hover,:focus-visible) .platform-icon{color:#7dd3fc;filter:drop-shadow(0 0 8px rgba(56,189,248,.85))}
+body .contact-section #contact-github:is(:hover,:focus-visible){border-color:rgba(230,237,243,.55);background:linear-gradient(150deg,rgba(230,237,243,.14),rgba(230,237,243,.04)),rgba(10,9,18,.46);box-shadow:0 0 0 1px rgba(230,237,243,.18),0 16px 44px rgba(148,163,184,.28),inset 0 1px 0 rgba(255,255,255,.16)}
+body .contact-section #contact-github:is(:hover,:focus-visible) .platform-icon{color:#fff;filter:drop-shadow(0 0 8px rgba(230,237,243,.8))}
+body .contact-section .resume-card:is(:hover,:focus-visible){border-color:rgba(245,158,11,.6);background:linear-gradient(150deg,rgba(245,158,11,.18),rgba(245,158,11,.05)),rgba(10,9,18,.46);box-shadow:0 0 0 1px rgba(245,158,11,.22),0 16px 44px rgba(245,158,11,.30),inset 0 1px 0 rgba(255,255,255,.14)}
+body .contact-section .resume-card:is(:hover,:focus-visible) .platform-icon{color:#fbbf24;filter:drop-shadow(0 0 8px rgba(245,158,11,.85))}
+
+/* Featured ICU card: small 5th-place gold tag + certificate thumbnail (rail replaced by the real certificate) */
+body .work-section .project-card--featured{grid-template-columns:minmax(0,1fr) 380px;column-gap:40px;align-items:stretch;border-color:rgba(245,158,11,.30);box-shadow:0 0 0 1px rgba(251,191,36,.08),0 14px 44px rgba(245,158,11,.07),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .3s ease,box-shadow .3s ease}
+body .work-section .project-card--featured .project-footer::before,
+body .work-section .project-card--featured .project-footer::after{content:none}
+body .work-section .project-card--featured .award-tag{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;width:-moz-fit-content;width:fit-content;max-width:100%;margin-top:20px;padding-block:9px;padding-inline:12px 16px;border:1px solid rgba(245,158,11,.32);border-radius:13px;background:linear-gradient(150deg,rgba(245,158,11,.10),rgba(245,158,11,.025)),rgba(10,9,18,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(245,158,11,.06)}
+body .work-section .project-card--featured .award-tag-star{display:inline-grid;place-items:center;flex:none}
+body .work-section .project-card--featured .award-tag-star svg{display:block;width:22px;height:22px;overflow:visible;filter:drop-shadow(0 0 6px rgba(251,191,36,.55)) drop-shadow(0 0 14px rgba(245,158,11,.35));transition:filter .3s ease}
+body .work-section .project-card--featured .award-tag-star svg path{fill:#FBBF24;stroke:#F59E0B;stroke-width:1;stroke-linejoin:round}
+body .work-section .project-card--featured .award-tag-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+body .work-section .project-card--featured .award-tag-title{display:inline-block;font-family:var(--font-heading);font-weight:800;font-size:1.45rem;line-height:1;background:linear-gradient(180deg,#ffd9a0,#ffc56b 55%,#c98a2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(251,191,36,.5)) drop-shadow(0 0 26px rgba(245,158,11,.3))}
+body .work-section .project-card--featured .award-tag-caption{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;line-height:1.75;color:#c3bdd6;text-transform:uppercase}
+html[dir="rtl"] body .work-section .project-card--featured .award-tag-caption{letter-spacing:0;text-transform:none;font-size:.7rem;line-height:1.7}
+body .work-section .project-card--featured .cert-thumb{grid-column:2;grid-row:1/4;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:360px;text-decoration:none;transform:perspective(900px) rotateY(-7deg) rotateX(2.5deg) rotate(1.5deg);transform-origin:center;transition:transform .35s var(--spring)}
+body .work-section .project-card--featured .cert-frame{display:block;width:100%;padding:5px;border:1px solid rgba(245,158,11,.26);border-radius:15px;background:rgba(10,9,18,.5);box-shadow:0 18px 42px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .28s ease,box-shadow .28s ease}
+body .work-section .project-card--featured .cert-frame img{display:block;width:100%;height:auto;border-radius:10px}
+body .work-section .project-card--featured .cert-caption{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;line-height:1.5;color:#c3bdd6;text-transform:uppercase;transition:color .28s ease}
+html[dir="rtl"] body .work-section .project-card--featured .cert-thumb{transform:perspective(900px) rotateY(7deg) rotateX(2.5deg) rotate(-1.5deg)}
+html[dir="rtl"] body .work-section .project-card--featured .cert-caption{letter-spacing:0;text-transform:none;font-size:.72rem}
+body .work-section .project-card--featured:is(:hover,:focus-within){border-color:rgba(245,158,11,.62);box-shadow:0 0 0 1px rgba(251,191,36,.20),0 0 38px rgba(245,158,11,.16),0 18px 52px rgba(245,158,11,.12),inset 0 1px 0 rgba(255,255,255,.10)}
+body .work-section .project-card--featured:is(:hover,:focus-within) .award-tag-star svg{filter:drop-shadow(0 0 8px rgba(251,191,36,.8)) drop-shadow(0 0 20px rgba(245,158,11,.5))}
+body .work-section .project-card--featured:is(:hover,:focus-within) .cert-thumb,
+html[dir="rtl"] body .work-section .project-card--featured:is(:hover,:focus-within) .cert-thumb,
+body .work-section .project-card--featured .cert-thumb:is(:hover,:focus-visible){transform:perspective(900px) rotateY(0deg) rotateX(0deg) rotate(0deg) translateY(-3px)}
+body .work-section .project-card--featured:is(:hover,:focus-within) .cert-frame,
+body .work-section .project-card--featured .cert-thumb:is(:hover,:focus-visible) .cert-frame{border-color:rgba(245,158,11,.62);box-shadow:0 0 0 1px rgba(251,191,36,.18),0 0 34px rgba(245,158,11,.24),0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+body .work-section .project-card--featured:is(:hover,:focus-within) .cert-caption,
+body .work-section .project-card--featured .cert-thumb:is(:hover,:focus-visible) .cert-caption{color:#fbbf24}
+body .work-section .project-card--featured .cert-thumb:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:16px}
+/* keep tech medallions clear of the award tag: bigger gap above badges, lower/smaller pop above the badge */
+body .work-section .project-card--featured .badge-list{grid-column:1;grid-row:2;margin-top:40px;gap:24px 8px;padding:0;align-content:start}
+body .work-section .project-card--featured .tech-medallion{bottom:calc(100% - 8px);width:24px;height:24px}
+body .work-section .project-card--featured .tech-medallion svg{width:14px;height:14px}
+@media (max-width:820px){
+  body .work-section .project-card--featured{grid-template-columns:minmax(0,1fr)}
+  body .work-section .project-card--featured .cert-thumb{grid-column:1;grid-row:auto;margin-top:24px;max-width:340px;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  body .work-section .project-card--featured .cert-thumb,
+  body .work-section .project-card--featured .cert-frame,
+  body .work-section .project-card--featured .cert-caption,
+  body .work-section .project-card--featured .award-tag-star svg{transition:none}
+}
+
+/* Step 1: Grid Rise footer strip */
+body .site-footer{position:relative;border-block-start:0;padding-block:0;overflow:hidden}
+body .grid-rise{height:230px;position:relative;-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+body .grid-rise canvas{width:100%;height:100%;display:block}
+body .site-footer .footer-inner{position:relative;z-index:2;padding-block:0 26px;margin-top:-64px}
+@media(max-width:620px){body .grid-rise{height:170px}}
+
+/* Grid Rise follow-up: keep the RTL mobile copyright clear of the fixed back-to-top button */
+@media(max-width:620px){html[dir="rtl"] body .site-footer .footer-inner{padding-inline-start:68px}}
+
+/* Aurora WebGL background (js/aurora-bg.js): one fixed canvas behind the whole page. */
+#aurora-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+/* Hero keeps its corner ambients untouched at scroll 0; they fade out as the hero leaves so the old cycling blobs do not fight the aurora below the hero. */
+.ambient{opacity:calc((.17 - .05 * var(--hero-depth,0)) * min(1,(1 - var(--hero-depth,0)) * 3))}
+.ambient-three{opacity:calc(.13 * min(1,(1 - var(--hero-depth,0)) * 3))}

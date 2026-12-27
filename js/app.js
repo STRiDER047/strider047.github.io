@@ -21,6 +21,7 @@
   const text = (key) => data.getText(key, lang);
   const iconArrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>';
   const iconCase = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4" width="13" height="12" rx="2"/><path d="M7 4V2.5h6V4m-9.5 4h13M8 8v2m4-2v2"/></svg>';
+  const iconAwardStar = '<span class="award-tag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.8Z"/></svg></span>';
   const iconGitHub = '<svg class="repo-github" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.32-3.75-1.32-.51-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.7 2.4 3.98 1.84.1-.72.4-1.2.72-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.54 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.55.23 2.7.11 2.98.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.12 5.52.4.35.76 1.03.76 2.08v3.16c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>';
   const techAliases = { scikitlearn: 'scikit', vanillajavascript: 'javascript', javascript: 'javascript', html5: 'html', css3: 'css', tailwindcss: 'tailwind', githubpages: 'github-pages', jupyternotebook: 'jupyter', vscode: 'vscode' };
   const techKey = (label) => techAliases[String(label).toLowerCase().replace(/[^a-z0-9]/g, '')] || String(label).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -78,7 +79,7 @@
     renderContactData();
     if (dialog?.open && currentProjectId) renderCase(currentProjectId);
     isolateArabicNumbers();
-    window.requestAnimationFrame(() => heroLayoutRefresh?.());
+    window.requestAnimationFrame(() => { heroLayoutRefresh?.(); });
     if (preserveActivePosition && window.location.hash === `#${activeSectionId}`) {
       const shiftedTop = activeSection.getBoundingClientRect().top;
       window.scrollBy(0, shiftedTop - 112);
@@ -221,7 +222,13 @@
       const technologies = project.technologies.map((tech) => techBadge(tech)).join('');
       const demo = project.links.liveDemo ? `<a class="text-action" href="${escapeHtml(project.links.liveDemo)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(text('work.liveDemo'))}</span>${iconArrow}</a>` : '';
       const decorativeArt = id !== 'al-bir' ? ' aria-hidden="true"' : '';
-      return `<article class="project-card ${cls} reveal" data-project="${escapeHtml(id)}"><div class="project-card-copy"><span class="project-eyebrow"><i class="eyebrow-dot"></i>${escapeHtml(project.eyebrow)}</span><h3 class="project-title">${escapeHtml(project.title)}</h3><p class="project-description">${safeHtmlWithBdi(project.summary)}</p><span class="project-meta">${escapeHtml(project.meta)}</span></div><div class="project-art"${decorativeArt}>${projectArt(id)}</div><div class="project-footer"><div class="badge-list tech-badges">${technologies}</div><div class="project-actions"><button type="button" class="text-action case-action" data-case="${escapeHtml(id)}">${iconCase}<span>${escapeHtml(text('work.viewCaseStudy'))}</span></button>${demo}</div></div></article>`;
+      const awardTag = id === 'icu-delirium'
+        ? `<span class="award-tag">${iconAwardStar}<span class="award-tag-copy"><span class="award-tag-title">${escapeHtml(text('work.awardTitle'))}</span><span class="award-tag-caption">${escapeHtml(text('work.awardCaption'))}</span></span></span>`
+        : '';
+      const certThumb = id === 'icu-delirium'
+        ? `<a class="cert-thumb" href="./assets/5th_Place_Certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(text('work.certAria'))}"><span class="cert-frame"><img src="./assets/5th-place-certificate.png" width="1200" height="675" loading="lazy" decoding="async" alt="${escapeHtml(text('work.certAlt'))}"></span><span class="cert-caption">${escapeHtml(text('credentials.rec.certificate'))}</span></a>`
+        : '';
+      return `<article class="project-card ${cls} reveal" data-project="${escapeHtml(id)}"><div class="project-card-copy"><span class="project-eyebrow"><i class="eyebrow-dot"></i>${escapeHtml(project.eyebrow)}</span><h3 class="project-title">${escapeHtml(project.title)}</h3><p class="project-description">${safeHtmlWithBdi(project.summary)}</p><span class="project-meta">${escapeHtml(project.meta)}</span>${awardTag}</div><div class="project-art"${decorativeArt}>${projectArt(id)}</div><div class="project-footer"><div class="badge-list tech-badges">${technologies}</div><div class="project-actions"><button type="button" class="text-action case-action" data-case="${escapeHtml(id)}">${iconCase}<span>${escapeHtml(text('work.viewCaseStudy'))}</span></button>${demo}</div></div>${certThumb}</article>`;
     }).join('');
     observeReveals(container);
     bindCardSpotlights();
@@ -615,6 +622,9 @@
     $('#scroll-progress').style.transform = `scaleX(${progress})`;
     $('.scroll-track').setAttribute('aria-valuenow', String(Math.round(progress * 100)));
     $('#nav-shell').classList.toggle('is-scrolled', window.scrollY > 34);
+    const hero = $('.hero');
+    const heroDepth = Math.min(1, Math.max(0, window.scrollY / Math.max(1, hero?.offsetHeight || window.innerHeight)));
+    html.style.setProperty('--hero-depth', heroDepth.toFixed(3));
     updateWorldTheme(progress);
     const backToTop = $('#back-to-top');
     if (backToTop) {
