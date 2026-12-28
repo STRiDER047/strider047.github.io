@@ -997,3 +997,19 @@ body .site-footer .footer-inner{position:relative;z-index:2;padding-block:0 26px
 /* Hero keeps its corner ambients untouched at scroll 0; they fade out as the hero leaves so the old cycling blobs do not fight the aurora below the hero. */
 .ambient{opacity:calc((.17 - .05 * var(--hero-depth,0)) * min(1,(1 - var(--hero-depth,0)) * 3))}
 .ambient-three{opacity:calc(.13 * min(1,(1 - var(--hero-depth,0)) * 3))}
+
+/* Step 4: mobile audit (<=620px).
+   - Email stays on one line and never breaks mid-address (fonts 11.2px, tighter card padding; single column <=375px).
+   - 44px touch targets: RTL role pills were 38px, brand was 36px wide, standing-info gains a 44px hit area. */
+@media(max-width:620px){
+body .contact-section .contact-card{padding:18px 16px}
+body .contact-section .email-card .contact-value{font-size:.7rem}
+body .contact-section .email-card .contact-value bdi{white-space:nowrap}
+html[dir="rtl"] .role-pill{min-height:44px}
+.brand{min-width:44px}
+}
+.standing-info::after{inset:-11px}
+@media(max-width:380px){.standing-info::after{inset:-12px}}
+
+/* Step 5: no-JS fallback - the <noscript> element itself is the grid item inside .project-grid; span all 12 columns so the fallback card is readable at desktop widths. */
+.project-grid > noscript{grid-column:1/-1;min-width:0;display:block}
