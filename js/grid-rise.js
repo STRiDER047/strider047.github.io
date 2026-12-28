@@ -1,5 +1,7 @@
 (()=>{const c=document.getElementById('grid-rise-canvas');if(!c)return;const x=c.getContext('2d');let W,H,cols,rows,mx=.5,my=.5,t=0,raf=0,inView=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobileSafe=matchMedia('(max-width:820px), (hover:none) and (pointer:coarse)').matches;
+const staticFrame=reduced||mobileSafe;
 function tile(cx,cy,w,h,lift,col){x.beginPath();x.moveTo(cx,cy-lift-h/2);x.lineTo(cx+w/2,cy-lift);x.lineTo(cx,cy-lift+h/2);x.lineTo(cx-w/2,cy-lift);x.closePath();x.fillStyle=col;x.fill();x.strokeStyle='rgba(181,140,255,.14)';x.stroke()}
 function draw(){x.clearRect(0,0,W,H);
 const tw=W/cols,th=tw*.5;
@@ -13,11 +15,11 @@ for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){
 }}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
 function loop(){raf=0;if(!inView||document.hidden)return;t+=.016;draw();raf=requestAnimationFrame(loop)}
-function start(){if(!inView||document.hidden||raf)return;if(reduced){draw()}else{raf=requestAnimationFrame(loop)}}
-function size(){const r=c.parentElement.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio;cols=Math.ceil(r.width/34);rows=9;if(reduced&&inView&&!raf&&!document.hidden)draw()}
+function start(){if(!inView||document.hidden||raf)return;if(staticFrame){draw()}else{raf=requestAnimationFrame(loop)}}
+function size(){const r=c.parentElement.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio;cols=Math.ceil(r.width/34);rows=9;if(staticFrame&&inView&&!document.hidden)draw()}
 size();addEventListener('resize',size);
-c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;if(reduced&&inView&&!raf&&!document.hidden)draw()});
-/* Step 6: animate only while the footer canvas is in the viewport; stop the rAF loop otherwise (and while the tab is hidden). */
+if(!staticFrame)c.parentElement.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;if(reduced&&inView&&!raf&&!document.hidden)draw()});
+/* Step 6: animate only while the footer canvas is in the viewport; stop the rAF loop otherwise (and while the tab is hidden). Step 7: phones/coarse pointers draw one static frame instead. */
 new IntersectionObserver(e=>{inView=e[0].isIntersecting;if(inView)start();else stop()}).observe(c);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
 })();

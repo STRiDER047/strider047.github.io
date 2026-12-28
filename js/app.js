@@ -9,6 +9,8 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const storageGet = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const storageSet = (key, value) => { try { localStorage.setItem(key, value); } catch { /* In-memory state remains usable. */ } };
+  const mobileSafeQuery = window.matchMedia('(max-width:820px), (hover:none) and (pointer:coarse)');
+  const desktopMotionQuery = window.matchMedia('(min-width:821px) and (hover:hover) and (pointer:fine)');
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
   const safeHtmlWithBdi = (value = '') => escapeHtml(value).replace(/&lt;bdi dir=&quot;ltr&quot;&gt;/g, '<bdi dir="ltr">').replace(/&lt;bdi&gt;/g, '<bdi>').replace(/&lt;\/bdi&gt;/g, '</bdi>');
   let lang = storageGet('faris_creative_language') === 'ar' ? 'ar' : 'en';
@@ -608,8 +610,8 @@
   const WORLD_VARS = ['--world-hue', '--world-shift'];
 
   function updateWorldTheme(progress) {
-    if (reduceMotionQuery.matches) {
-      WORLD_VARS.forEach((name) => html.style.removeProperty(name));
+    if (reduceMotionQuery.matches || mobileSafeQuery.matches) {
+      WORLD_VARS.forEach((name) => { if (html.style.getPropertyValue(name)) html.style.removeProperty(name); });
       return;
     }
     html.style.setProperty('--world-hue', `${(progress * 34).toFixed(2)}deg`);
@@ -622,9 +624,13 @@
     $('#scroll-progress').style.transform = `scaleX(${progress})`;
     $('.scroll-track').setAttribute('aria-valuenow', String(Math.round(progress * 100)));
     $('#nav-shell').classList.toggle('is-scrolled', window.scrollY > 34);
-    const hero = $('.hero');
-    const heroDepth = Math.min(1, Math.max(0, window.scrollY / Math.max(1, hero?.offsetHeight || window.innerHeight)));
-    html.style.setProperty('--hero-depth', heroDepth.toFixed(3));
+    if (!mobileSafeQuery.matches) {
+      const hero = $('.hero');
+      const heroDepth = Math.min(1, Math.max(0, window.scrollY / Math.max(1, hero?.offsetHeight || window.innerHeight)));
+      html.style.setProperty('--hero-depth', heroDepth.toFixed(3));
+    } else if (html.style.getPropertyValue('--hero-depth')) {
+      html.style.removeProperty('--hero-depth');
+    }
     updateWorldTheme(progress);
     const backToTop = $('#back-to-top');
     if (backToTop) {
@@ -644,7 +650,7 @@
 
   function observeReveals(root = document) {
     const nodes = $$('.reveal:not([data-reveal-bound])', root);
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (mobileSafeQuery.matches || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       nodes.forEach((node) => node.classList.add('is-visible'));
       return;
     }
@@ -744,6 +750,9 @@
     heroLayoutRefresh = () => window.requestAnimationFrame(updateConnector);
     window.addEventListener('resize', updateConnector, { passive: true });
     stage.addEventListener('transitionend', updateConnector);
+    // Step 7: phones/coarse pointers skip the continuous orbit/connector rAF loop; the connector
+    // still refreshes on focus changes, resize and language changes via heroFocusRefresh/heroLayoutRefresh.
+    if (!desktopMotionQuery.matches) return;
     const nodes = $$('.orbit-node', stage).map((node, index) => ({
       node, key: node.querySelector('.float-chip')?.dataset.orbit,
       ax: [5.5, 6.5, 4.5, 6][index], ay: [7, 5.5, 8.5, 6.5][index],
@@ -830,5 +839,7 @@
   applyLanguage(lang);
   if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', updateScrollState);
   else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(updateScrollState);
+  if (mobileSafeQuery.addEventListener) mobileSafeQuery.addEventListener('change', updateScrollState);
+  else if (mobileSafeQuery.addListener) mobileSafeQuery.addListener(updateScrollState);
   updateScrollState();
 })();
