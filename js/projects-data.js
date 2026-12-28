@@ -18,7 +18,6 @@
       'nav.contact': 'Contact',
       'nav.langToggle': 'عربي',
       'nav.langToggleAria': 'Switch language to Arabic',
-      'nav.themeToggle': 'Toggle color theme',
       'nav.menuOpen': 'Open navigation',
       'nav.menuClose': 'Close navigation',
       'nav.main': 'Main navigation',
@@ -35,13 +34,13 @@
       'hero.roles.ai': 'Applied AI / ML',
       'hero.roles.data': 'Data Analysis',
       'hero.roles.frontend': 'Front-End Development',
-      'hero.roles.apps': 'AI-Powered Applications',
+      'hero.roles.apps': 'Web Prototyping',
       'hero.name': 'Faris Yahya Ghazwani',
       'hero.statement': 'Computer Science graduate from Jazan University (Second-Class Honors). I work on applied machine learning projects and responsive front-end web applications.',
       'hero.focus.ai': 'Clinical risk prediction using XGBoost and SHAP interpretability.',
       'hero.focus.data': 'Data cleaning and EDA with Pandas, plus model evaluation using Scikit-learn.',
       'hero.focus.frontend': 'Responsive bilingual web interfaces and SPAs built with HTML, CSS, and JavaScript.',
-      'hero.focus.apps': 'Using AI development tools and prompt engineering to build practical web interfaces.',
+      'hero.focus.apps': 'Practical web prototypes built with AI-assisted development tools and front-end fundamentals.',
       'hero.stageAria': 'Interactive overview of focus areas',
       'hero.ctaProjects': 'Explore Projects',
       'hero.ctaCV': 'View Resume',
@@ -52,24 +51,35 @@
       'hero.snapshot.uniValue': 'Jazan University',
       'hero.snapshot.standingLabel': 'Standing',
       'hero.snapshot.standingValue': '4.37 / 5.00 GPA — Second-Class Honors',
+      'hero.snapshot.gpaValue': '4.37 / 5.00 GPA',
+      'hero.snapshot.honorsValue': 'Second-Class Honors',
       'hero.snapshot.recLabel': 'Recognition',
       'hero.snapshot.recValue': '5th Place — Graduation Projects Exhibition',
       'gpa.equivalentPrefix': '4.0 Scale Equivalent: ≈',
+      'gpa.infoAria': 'Show 4.0 scale equivalent',
 
       // Section 02 // PORTFOLIO
       'work.index': '02 // PORTFOLIO',
       'work.title': 'Featured Projects',
-      'work.subtitle': 'Applied machine learning research, single-page application architecture, and front-end interface engineering.',
+      'work.subtitle': 'Applied machine learning research, a peer-reviewed publication, and front-end interface engineering.',
       'work.viewCaseStudy': 'Project Details',
-      'work.privateRepo': 'Private Research Repo',
       'work.githubRepo': 'GitHub Repository',
       'work.liveDemo': 'Live Demo',
+      'work.doi': 'DOI',
+      'work.publicationBadge': 'PEER-REVIEWED PUBLICATION',
+      'work.publicationAuthorsLabel': 'Authors (in order)',
+      'work.viewPaper': 'View Paper (DOI)',
+      'work.publicationRoleLabel': 'Contribution',
+      'work.awardTitle': '5th Place',
+      'work.awardCaption': 'Graduation Projects Exhibition · Jazan University 2026',
+      'work.certAria': 'View 5th Place Certificate (PDF)',
+      'work.certAlt': '5th Place certificate — Predictive Modelling of ICU Delirium, Jazan University Graduation Projects Exhibition 2025–2026',
 
       // Projects Card Copy
       'projects.icu.eyebrow': 'TEAM GRADUATION PROJECT // APPLIED ML',
       'projects.icu.title': 'Predictive Modelling of ICU Delirium',
       'projects.icu.period': '2025–2026 • 5th Place Winner',
-      'projects.icu.description': 'Academic team graduation project predicting ICU delirium risk on the MIMIC-IV clinical dataset, covering data preprocessing, model evaluation (ROC-AUC), and SHAP explainability.',
+      'projects.icu.description': 'Team graduation project on the MIMIC-IV clinical dataset, where the team compared candidate models and SHAP was used to interpret feature contributions. Awarded 5th place at the Jazan University Graduation Projects Exhibition 2026.',
 
       'projects.carRental.eyebrow': 'ACADEMIC TEAM PROJECT // SPA',
       'projects.carRental.title': 'Car Rental Single-Page Application',
@@ -151,7 +161,6 @@
       'nav.contact': 'التواصل',
       'nav.langToggle': 'English',
       'nav.langToggleAria': 'التبديل إلى اللغة الإنجليزية',
-      'nav.themeToggle': 'تبديل المظهر',
       'nav.menuOpen': 'فتح قائمة التنقل',
       'nav.menuClose': 'إغلاق قائمة التنقل',
       'nav.main': 'قائمة التنقل الرئيسية',
@@ -166,13 +175,13 @@
       'hero.roles.ai': 'الذكاء الاصطناعي وتعلم الآلة',
       'hero.roles.data': 'تحليل البيانات',
       'hero.roles.frontend': 'تطوير الواجهات الأمامية',
-      'hero.roles.apps': 'تطبيقات مدعومة بالذكاء الاصطناعي',
+      'hero.roles.apps': 'تطوير نماذج الويب',
       'hero.name': 'فارس يحيى غزواني',
       'hero.statement': 'خريج علوم حاسب من جامعة جازان بمرتبة الشرف الثانية. أعمل على مشاريع تعلم الآلة التطبيقي وتطوير واجهات وتطبيقات الويب المتجاوبة.',
       'hero.focus.ai': 'النمذجة التنبؤية للمخاطر السريرية باستخدام XGBoost وتفسير النتائج عبر SHAP.',
       'hero.focus.data': 'تنظيف البيانات وتحليلها استكشافياً بـ Pandas، وتقييم النماذج عبر Scikit-learn.',
       'hero.focus.frontend': 'بناء واجهات ويب متجاوبة وتطبيقات صفحة واحدة باستخدام <bdi dir="ltr">HTML</bdi> و<bdi dir="ltr">CSS</bdi> و<bdi dir="ltr">JavaScript</bdi>.',
-      'hero.focus.apps': 'توظيف أدوات الذكاء الاصطناعي وهندسة الأوامر لبناء واجهات وتطبيقات ويب عملية.',
+      'hero.focus.apps': 'بناء نماذج ويب عملية بأدوات تطوير مدعومة بالذكاء الاصطناعي وأساسيات الواجهات الأمامية.',
       'hero.stageAria': 'عرض تفاعلي لمجالات التركيز التقني',
       'hero.ctaProjects': 'استعراض المشاريع',
       'hero.ctaCV': 'عرض السيرة الذاتية',
@@ -183,24 +192,35 @@
       'hero.snapshot.uniValue': 'جامعة جازان',
       'hero.snapshot.standingLabel': 'المعدل والتكريم',
       'hero.snapshot.standingValue': '4.37 / 5.00 — مرتبة الشرف الثانية',
+      'hero.snapshot.gpaValue': '4.37 / 5.00',
+      'hero.snapshot.honorsValue': 'مرتبة الشرف الثانية',
       'hero.snapshot.recLabel': 'التميز الأكاديمي',
       'hero.snapshot.recValue': 'المركز الخامس — معرض مشاريع التخرج',
       'gpa.equivalentPrefix': 'المعادل بمقياس 4.0: ≈',
+      'gpa.infoAria': 'عرض المعادل بمقياس 4.0',
 
       // Section 02 // PORTFOLIO
       'work.index': '02 // المعرض التقني',
       'work.title': 'أبرز المشاريع التقنية',
-      'work.subtitle': 'أبحاث تعلم الآلة التطبيقي، هندسة تطبيقات الصفحة الواحدة (SPA)، وبناء واجهات الويب التفاعلية.',
+      'work.subtitle': 'أبحاث تعلم الآلة التطبيقي، منشور علمي محكّم، وهندسة واجهات أمامية تفاعلية.',
       'work.viewCaseStudy': 'تفاصيل المشروع',
-      'work.privateRepo': 'مستودع أبحاث خاص',
       'work.githubRepo': 'مستودع GitHub',
       'work.liveDemo': 'معاينة حية',
+      'work.doi': 'DOI',
+      'work.publicationBadge': 'منشور علمي محكّم',
+      'work.publicationAuthorsLabel': 'المؤلفون (بالترتيب)',
+      'work.viewPaper': 'عرض البحث (DOI)',
+      'work.publicationRoleLabel': 'المساهمة',
+      'work.awardTitle': 'المركز الخامس',
+      'work.awardCaption': 'معرض مشاريع التخرج · جامعة جازان 2026',
+      'work.certAria': 'عرض شهادة المركز الخامس (PDF)',
+      'work.certAlt': 'شهادة المركز الخامس — النمذجة التنبؤية لمخاطر الهذيان في العناية المركزة، معرض مشاريع تخرج جامعة جازان 2025–2026',
 
       // Projects Card Copy
       'projects.icu.eyebrow': 'مشروع تخرج جماعي // تعلم الآلة التطبيقي',
       'projects.icu.title': 'النمذجة التنبؤية لمخاطر الهذيان في العناية المركزة',
       'projects.icu.period': '2025–2026 • الفائز بالمركز الخامس',
-      'projects.icu.description': 'مشروع تخرج جماعي للتنبؤ بمخاطر الهذيان في العناية المركزة باستخدام بيانات <bdi dir="ltr">MIMIC-IV</bdi> السريرية، شمل تجهيز البيانات ومقارنة نماذج تعلم الآلة (<bdi dir="ltr">ROC-AUC</bdi>) وتفسير النتائج عبر <bdi dir="ltr">SHAP</bdi>.',
+      'projects.icu.description': 'مشروع تخرج جماعي على بيانات <bdi dir="ltr">MIMIC-IV</bdi> السريرية، قارن فيه الفريق بين عدة نماذج واستُخدم <bdi dir="ltr">SHAP</bdi> لتفسير مساهمة الخصائص. حصد المركز الخامس في معرض مشاريع تخرج جامعة جازان 2026.',
 
       'projects.carRental.eyebrow': 'مشروع أكاديمي جماعي // تطبيق صفحة واحدة',
       'projects.carRental.title': 'تطبيق تأجير السيارات (Single-Page Application)',
@@ -278,63 +298,122 @@
     'icu-delirium': {
       id: 'icu-delirium',
       technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'SHAP'],
-      links: {
-        github: null,
-        statusText: 'Private Research Repo'
-      },
+      links: {},
       en: {
         title: 'Predictive Modelling of ICU Delirium',
         eyebrow: 'TEAM GRADUATION PROJECT // APPLIED ML',
-        meta: '2025–2026 • 5th Place Winner — Jazan University Graduation Projects Exhibition',
-        summary: 'Academic team graduation project predicting ICU delirium risk on the MIMIC-IV clinical dataset, covering data preprocessing, model evaluation (ROC-AUC), and SHAP explainability.',
+        meta: '2025–2026 • 5th Place — Jazan University Graduation Projects Exhibition (MIMIC-IV version)',
+        summary: 'Team graduation project on the MIMIC-IV clinical dataset, where the team compared candidate models and SHAP was used to interpret feature contributions. Awarded 5th place at the Jazan University Graduation Projects Exhibition 2026.',
         subsections: [
           {
             title: 'Objective',
-            content: 'Predict intensive care unit (ICU) delirium risk using clinical data extracted from the MIMIC-IV database. The research focuses on identifying high-risk patients early during hospitalization to assist intensive care decision-support frameworks.'
+            content: 'Team graduation project exploring ICU delirium risk prediction using clinical data extracted from the MIMIC-IV database. The aim was to identify high-risk patients early during hospitalization to support decision-making.'
           },
           {
             title: 'Data Preparation & Preprocessing',
-            content: 'Exploratory data analysis (EDA) and clinical feature engineering were implemented using Python, Pandas, and NumPy. Missing values were addressed using dropna for high-sparsity clinical records, fillna(0) where clinically appropriate, and fold-wise mean imputation to prevent data leakage. Continuous clinical indicators were normalized via MinMaxScaler, and severe class imbalance was mitigated using controlled random undersampling.'
+            content: 'Exploratory data analysis (EDA) and clinical feature engineering were carried out with Python, Pandas, and NumPy. Missing values were handled with dropna for high-sparsity clinical records, fillna(0) where clinically appropriate, and fold-wise mean imputation to prevent data leakage. Continuous clinical indicators were normalized with MinMaxScaler, and class imbalance was addressed with controlled random undersampling.'
           },
           {
             title: 'Models & Evaluation',
-            content: 'Developed and benchmarked multiple candidate architectures including XGBoost, Random Forest, Logistic Regression, and Deep Neural Networks (DNN). Models were validated across stratified 5-Fold Cross-Validation experiments as well as separate chronological 80/20 train/test splits. Model discrimination and classification performance were evaluated using ROC-AUC alongside precision, recall, and F1-score metrics.'
+            content: 'The team compared several candidate models — XGBoost, Random Forest, Logistic Regression, and Deep Neural Networks (DNN) — using stratified 5-fold cross-validation and separate chronological 80/20 train/test splits. Discrimination and classification performance were evaluated with ROC-AUC, precision, recall, and F1-score.'
           },
           {
             title: 'Explainability & Feature Attribution',
-            content: 'Integrated SHAP (SHapley Additive exPlanations) TreeExplainer and DeepExplainer to unpack model decisions and provide clinicians with transparent feature attributions. Analysis revealed duration of stay (duration_of_stay), patient age (anchor_age), and length of ICU stay (los) among the most influential physiological and demographic predictors.'
+            content: 'SHAP (TreeExplainer and DeepExplainer) was used to interpret model outputs and surface feature contributions. Duration of stay (duration_of_stay), patient age (anchor_age), and length of ICU stay (los) were among the influential inputs reported in the analysis.'
           },
           {
             title: 'Recognition & Academic Context',
-            content: 'Awarded 5th Place across university-wide computer science graduation projects at the Jazan University Graduation Projects Exhibition (2026). This project was conducted strictly as an academic research graduation project and is not intended or deployed as a certified clinical diagnostic device.'
+            content: 'Awarded 5th place across university-wide computer science graduation projects at the Jazan University Graduation Projects Exhibition (2026). The work was conducted as an academic graduation project and is not a certified clinical diagnostic tool.'
           }
         ]
       },
       ar: {
         title: 'النمذجة التنبؤية لمخاطر الهذيان في العناية المركزة',
         eyebrow: 'مشروع تخرج جماعي // تعلم الآلة التطبيقي',
-        meta: '2025–2026 • المركز الخامس — معرض مشاريع تخرج جامعة جازان',
-        summary: 'مشروع تخرج جماعي للتنبؤ بمخاطر الهذيان في العناية المركزة باستخدام بيانات <bdi dir="ltr">MIMIC-IV</bdi> السريرية، شمل تجهيز البيانات ومقارنة نماذج تعلم الآلة (<bdi dir="ltr">ROC-AUC</bdi>) وتفسير النتائج عبر <bdi dir="ltr">SHAP</bdi>.',
+        meta: '2025–2026 • المركز الخامس — معرض مشاريع تخرج جامعة جازان (نسخة MIMIC-IV)',
+        summary: 'مشروع تخرج جماعي على بيانات <bdi dir="ltr">MIMIC-IV</bdi> السريرية، قارن فيه الفريق بين عدة نماذج واستُخدم <bdi dir="ltr">SHAP</bdi> لتفسير مساهمة الخصائص. حصد المركز الخامس في معرض مشاريع تخرج جامعة جازان 2026.',
         subsections: [
           {
             title: 'الهدف من المشروع',
-            content: 'التنبؤ بمخاطر إصابة مرضى العناية المركزة بالهذيان (ICU Delirium) باستخدام بيانات سريرية واقعية مستخرجة من قاعدة بيانات MIMIC-IV الطبية، مع التركيز على الاكتشاف المبكر للمرضى المعرضين لمخاطر عالية.'
+            content: 'مشروع تخرج جماعي يهدف إلى التنبؤ بمخاطر الهذيان في العناية المركزة (ICU Delirium) باستخدام بيانات سريرية من قاعدة MIMIC-IV، مع التركيز على الاكتشاف المبكر للمرضى المعرضين لمخاطر عالية لدعم قرارات الرعاية.'
           },
           {
             title: 'تجهيز ومعالجة البيانات',
-            content: 'إجراء التحليل الاستكشافي للبيانات وهندسة الخصائص السريرية باستخدام Python وPandas وNumPy. شملت المعالجة استبعاد السجلات شديدة النقص (dropna)، والتعويض بالصفر (fillna(0)) عند ثبوت دلالتها السريرية، واستخدام المتوسط الحسابي داخل طيات التحقق (fold-wise mean imputation) لمنع تسرب البيانات. كما تمت معايرة المتغيرات المستمرة بواسطة MinMaxScaler ومعالجة عدم توازن الفئات عبر تقنيات تقليص العينة العشوائي المنضبط (random undersampling).'
+            content: 'أُجري التحليل الاستكشافي للبيانات وهندسة الخصائص السريرية باستخدام Python وPandas وNumPy. عولجت القيم المفقودة عبر استبعاد السجلات شديدة النقص (dropna)، والتعويض بالصفر (fillna(0)) عند ثبوت الدلالة السريرية، والتعويض بمتوسط الطية (fold-wise mean imputation) لمنع تسرب البيانات، مع معايرة المتغيرات المستمرة بـ MinMaxScaler ومعالجة عدم توازن الفئات بتقليص العينة العشوائي المنضبط (random undersampling).'
           },
           {
             title: 'النماذج والتقييم',
-            content: 'بناء ومقارنة أداء عدة خوارزميات تعلم آلة تشمل XGBoost، والغابات العشوائية (Random Forest)، والانحدار اللوجستي (Logistic Regression)، والشبكات العصبية العميقة (DNN). تم تقييم النماذج باستخدام التحقق المتقاطع خماسي الطيات (5-Fold Cross-Validation) واختبارات التقسيم الزمني بنسبة 80/20، واعتمد معيار ROC-AUC لقياس كفاءة التمييز والتصنيف.'
+            content: 'قارن الفريق بين عدة نماذج مرشحة تشمل XGBoost والغابات العشوائية (Random Forest) والانحدار اللوجستي (Logistic Regression) والشبكات العصبية العميقة (DNN)، باستخدام التحقق المتقاطع خماسي الطيات (5-Fold Cross-Validation) وتقسيم زمني 80/20، وقُيّمت النماذج بمعيار ROC-AUC إضافة إلى الدقة والاستدعاء وF1.'
           },
           {
             title: 'قابلية التفسير (Explainability)',
-            content: 'استخدام مكتبة SHAP لتفسير قرارات النماذج وتقديم رؤية واضحة وموثوقة لعوامل الخطر المؤثرة سريرياً. أظهرت النتائج أن مدة الإقامة بالمستشفى (duration_of_stay)، وعمر المريض (anchor_age)، وطول فترة المكوث في العناية (los) كانت من أبرز العوامل ذات التأثير التنبؤي الأعلى.'
+            content: 'استُخدمت مكتبة SHAP (TreeExplainer وDeepExplainer) لتفسير مخرجات النماذج وإبراز مساهمة الخصائص، وأظهر التحليل أن مدة الإقامة بالمستشفى (duration_of_stay) وعمر المريض (anchor_age) وطول فترة المكوث في العناية (los) كانت من أبرز المدخلات المؤثرة.'
           },
           {
             title: 'التكريم والسياق الأكاديمي',
-            content: 'حصد المشروع المركز الخامس في معرض مشاريع تخرج جامعة جازان (2026). هذا العمل تم إنجازه كمشروع بحثي أكاديمي لنيل درجة البكالوريوس، ولا يُعد أداة تشخيص سريرية معتمدة أو مطبقة طبياً في المستشفيات.'
+            content: 'حصد المشروع المركز الخامس في معرض مشاريع تخرج جامعة جازان (2026). أُنجز العمل كمشروع بحثي أكاديمي للتخرج، ولا يُعد أداة تشخيص سريرية معتمدة أو مطبقة طبياً في المستشفيات.'
+          }
+        ]
+      }
+    },
+
+    'sjast-delirium': {
+      id: 'sjast-delirium',
+      kind: 'publication',
+      technologies: [],
+      links: {
+        doi: 'https://doi.org/10.63908/157pkv64',
+        github: 'https://github.com/STRiDER047/icu-delirium-eicu-prediction'
+      },
+      authors: ['Hani Alnami', 'Faris Ghazwani', 'Eyad Makhasha', 'Abdulrahman Mahzari', 'Meshal Zaylie'],
+      journal: 'Saudi Journal of Applied Science and Technology (SJAST)',
+      en: {
+        title: 'The Signal in What Is Missing: Informative Missingness and the Risk Prediction of Delirium-Related Diagnoses in ICU Patients from Multi-Center EHR Data',
+        eyebrow: 'JOURNAL ARTICLE // SJAST',
+        meta: 'Saudi Journal of Applied Science and Technology (SJAST) • Accepted 15 December 2026 • Printed 17 December 2026',
+        summary: 'Peer-reviewed journal article that began as the MIMIC-IV team graduation project, then was redesigned on the eICU-CRD Demo dataset with patient-grouped validation and published. Its central contribution is the informative-missingness analysis.',
+        role: 'Revision execution management, consistency auditing of drafts, code and tables, and creating and documenting the public repository.',
+        subsections: [
+          {
+            title: 'From Graduation Project to Publication',
+            content: 'The work began as the MIMIC-IV team graduation project (5th place, Jazan University Graduation Projects Exhibition 2026). It was then redesigned on the eICU-CRD Demo dataset with patient-grouped validation and published in the Saudi Journal of Applied Science and Technology (SJAST).'
+          },
+          {
+            title: 'Focus of the Paper',
+            content: 'The main contribution is the informative-missingness analysis — treating missingness patterns in multi-center EHR data as signal rather than only noise — alongside risk prediction for delirium-related diagnoses in ICU patients.'
+          },
+          {
+            title: 'Authorship & Contribution',
+            content: 'Authors in order: Hani Alnami, Faris Ghazwani, Eyad Makhasha, Abdulrahman Mahzari, Meshal Zaylie. Faris Ghazwani’s contribution: revision execution management, consistency auditing of drafts, code and tables, and creating and documenting the public repository (analysis code and derived feature dataset).'
+          },
+          {
+            title: 'Publication Details',
+            content: 'Saudi Journal of Applied Science and Technology (SJAST). Accepted 15 December 2026; printed 17 December 2026. DOI: 10.63908/157pkv64. Public repository: github.com/STRiDER047/icu-delirium-eicu-prediction.'
+          }
+        ]
+      },
+      ar: {
+        title: 'الإشارة في ما هو مفقود: فقدان البيانات المُخبر عنه والتنبؤ بمخاطر التشخيصات المرتبطة بالهذيان لدى مرضى العناية المركزة من بيانات السجلات الصحية الإلكترونية متعددة المراكز',
+        eyebrow: 'مقال في مجلة علمية // SJAST',
+        meta: 'Saudi Journal of Applied Science and Technology (SJAST) • القبول: 15 ديسمبر 2026 • الطباعة: 17 ديسمبر 2026',
+        summary: 'ورقة بحثية محكّمة بدأت كمشروع التخرج الجماعي على بيانات MIMIC-IV، ثم أُعيد تصميمها على مجموعة بيانات eICU-CRD Demo مع تحقق grouping حسب المريض ونُشرت. مساهمتها الأساسية هي تحليل فقدان البيانات المُخبر عنه (informative missingness).',
+        role: 'إدارة تنفيذ المراجعات، وتدقيق الاتساق للمسودات والكود والجداول، وإنشاء المستودع العام وتوثيقه.',
+        subsections: [
+          {
+            title: 'من مشروع التخرج إلى النشر',
+            content: 'بدأ العمل كمشروع تخرج جماعي على بيانات MIMIC-IV (المركز الخامس في معرض مشاريع تخرج جامعة جازان 2026)، ثم أُعيد تصميمه على مجموعة بيانات eICU-CRD Demo مع تحقق grouping حسب المريض، ونُشر في Saudi Journal of Applied Science and Technology (SJAST).'
+          },
+          {
+            title: 'محور الورقة',
+            content: 'المساهمة الأساسية هي تحليل فقدان البيانات المُخبر عنه (informative missingness) — التعامل مع أنماط القيم المفقودة في بيانات السجلات الصحية متعددة المراكز باعتبارها إشارة وليست ضوضاء فقط — إلى جانب التنبؤ بمخاطر التشخيصات المرتبطة بالهذيان لدى مرضى العناية المركزة.'
+          },
+          {
+            title: 'المؤلفون والمساهمة',
+            content: 'المؤلفون بالترتيب: Hani Alnami، Faris Ghazwani، Eyad Makhasha، Abdulrahman Mahzari، Meshal Zaylie. مساهمة فارس غزواني: إدارة تنفيذ المراجعات، وتدقيق الاتساق للمسودات والكود والجداول، وإنشاء المستودع العام وتوثيقه (كود التحليل ومجموعة الخصائص المشتقة).'
+          },
+          {
+            title: 'بيانات النشر',
+            content: 'Saudi Journal of Applied Science and Technology (SJAST). القبول: 15 ديسمبر 2026؛ الطباعة: 17 ديسمبر 2026. DOI: 10.63908/157pkv64. المستودع العام: github.com/STRiDER047/icu-delirium-eicu-prediction.'
           }
         ]
       }
@@ -457,7 +536,7 @@
       key: 'skills.cat3', icon: 'tools',
       items: [
         { label: 'Git' }, { label: 'GitHub' }, { label: 'GitHub Pages' },
-        { label: 'Jupyter Notebook' }, { label: 'VS Code' }, { label: 'Prompt Engineering' }
+        { label: 'Jupyter Notebook' }, { label: 'VS Code' }
       ]
     }
   ];
@@ -467,7 +546,7 @@
     phone: '+966570051298',
     linkedin: { url: 'https://linkedin.com/in/faris-ghazwani', handle: 'faris-ghazwani' },
     github: { url: 'https://github.com/STRIDER047', handle: 'STRIDER047' },
-    resume: './assets/Faris_Ghazwani_CV.pdf'
+    resume: './assets/Faris_Ghazwani_CV.pdf?v=20261226'
   };
 
   // Export Data Namespace
@@ -489,6 +568,9 @@
       const activeLang = lang === 'ar' ? 'ar' : 'en';
       return {
         id: project.id,
+        kind: project.kind || 'project',
+        authors: project.authors || [],
+        journal: project.journal || '',
         technologies: project.technologies,
         links: project.links,
         ...project[activeLang]
