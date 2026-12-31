@@ -1075,3 +1075,17 @@ body .reveal.mobile-enter.is-entered,body.motion-ready .reveal.mobile-enter.is-e
 @media(prefers-reduced-motion:reduce){
 body .reveal.mobile-enter:not(.is-entered),body.motion-ready .reveal.mobile-enter:not(.is-entered),body .reveal.mobile-enter.is-entered,body.motion-ready .reveal.mobile-enter.is-entered{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* Stage 3: mobile below-fold action-row settle (transform only, no hidden state) + tap press feedback.
+   Desktop (>820px, fine pointer), hero buttons, and disabled conic borders remain untouched. */
+@media(max-width:820px),(hover:none) and (pointer:coarse){
+body .story-card .certificate-link > span{display:inline-block}
+body .reveal.mobile-enter:not(.is-entered) :is(.project-actions,.pub-links,.certificate-link > span){transform:translateY(4px);transition:none}
+body .reveal.mobile-enter.is-entered :is(.project-actions,.pub-links,.certificate-link > span){transform:none;transition:transform 320ms var(--ease) 80ms}
+body .work-section .text-action,body .work-section .pub-link,body .story-section .certificate-link{transition:color .25s,background .25s,border-color .25s,transform 150ms var(--ease)}
+body .work-section .text-action:active,body .work-section .pub-link:active,body .story-section .certificate-link:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){
+body .reveal.mobile-enter :is(.project-actions,.pub-links,.certificate-link > span){transform:none!important;transition:none!important}
+body .work-section .text-action:active,body .work-section .pub-link:active,body .story-section .certificate-link:active{transform:none!important}
+}
