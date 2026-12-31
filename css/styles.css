@@ -1064,3 +1064,14 @@ body #hero-stage .orbit-node .float-chip.is-expanded{transform:none!important}
 body #hero-stage .orbit-node.is-active{translate:none!important}
 body .nav-shell,body .nav-shell.is-scrolled{background-color:rgb(10,9,18)}
 }
+
+/* Stage 2: mobile below-fold card entrances (mobile-safe profile only; desktop unchanged).
+   Cards stay visible by default; JS adds .mobile-enter only when mobile, reduced-motion is off,
+   IntersectionObserver exists, and the card is fully below the viewport. */
+@media(max-width:820px),(hover:none) and (pointer:coarse){
+body .reveal.mobile-enter:not(.is-entered),body.motion-ready .reveal.mobile-enter:not(.is-entered){opacity:0!important;transform:translateY(14px)!important;transition:none!important}
+body .reveal.mobile-enter.is-entered,body.motion-ready .reveal.mobile-enter.is-entered{opacity:1!important;transform:none!important;transition:opacity 400ms var(--ease) 0ms,transform 400ms var(--ease) 0ms!important}
+}
+@media(prefers-reduced-motion:reduce){
+body .reveal.mobile-enter:not(.is-entered),body.motion-ready .reveal.mobile-enter:not(.is-entered),body .reveal.mobile-enter.is-entered,body.motion-ready .reveal.mobile-enter.is-entered{opacity:1!important;transform:none!important;transition:none!important}
+}

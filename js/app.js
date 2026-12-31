@@ -648,9 +648,57 @@
     }
   }, { passive: true });
 
+  const MOBILE_CARD_SELECTOR = '.project-card, .skill-card, .story-card, .contact-grid';
+  let mobileCardObserver = null;
+
+  function getMobileCardObserver() {
+    if (mobileCardObserver) return mobileCardObserver;
+    mobileCardObserver = new IntersectionObserver((entries, current) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-entered');
+          current.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+    return mobileCardObserver;
+  }
+
+  function observeMobileCards(root = document) {
+    if (!mobileSafeQuery.matches || reduceMotionQuery.matches || !('IntersectionObserver' in window)) return;
+    const cards = $$(MOBILE_CARD_SELECTOR, root);
+    if (root instanceof Element && root.matches(MOBILE_CARD_SELECTOR)) cards.unshift(root);
+    cards.forEach((node) => {
+      if (node.dataset.mobileEnterBound) return;
+      node.dataset.mobileEnterBound = 'true';
+      const rect = node.getBoundingClientRect();
+      if (rect.top >= window.innerHeight) {
+        node.classList.add('mobile-enter');
+        getMobileCardObserver().observe(node);
+      }
+    });
+  }
+
+  function settleMobileCards() {
+    if (reduceMotionQuery.matches) {
+      $$('.mobile-enter:not(.is-entered)').forEach((node) => node.classList.add('is-entered'));
+      mobileCardObserver?.disconnect();
+      mobileCardObserver = null;
+    } else if (!mobileSafeQuery.matches) {
+      $$('.mobile-enter').forEach((node) => node.classList.remove('mobile-enter', 'is-entered'));
+      mobileCardObserver?.disconnect();
+      mobileCardObserver = null;
+    }
+  }
+
   function observeReveals(root = document) {
     const nodes = $$('.reveal:not([data-reveal-bound])', root);
-    if (mobileSafeQuery.matches || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (mobileSafeQuery.matches) {
+      nodes.forEach((node) => node.classList.add('is-visible'));
+      observeMobileCards(root);
+      return;
+    }
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       nodes.forEach((node) => node.classList.add('is-visible'));
       return;
     }
@@ -837,9 +885,13 @@
   document.body.classList.add('motion-ready');
   observeReveals();
   applyLanguage(lang);
-  if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', updateScrollState);
-  else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(updateScrollState);
-  if (mobileSafeQuery.addEventListener) mobileSafeQuery.addEventListener('change', updateScrollState);
-  else if (mobileSafeQuery.addListener) mobileSafeQuery.addListener(updateScrollState);
+  const onMotionEnvChange = () => {
+    settleMobileCards();
+    updateScrollState();
+  };
+  if (reduceMotionQuery.addEventListener) reduceMotionQuery.addEventListener('change', onMotionEnvChange);
+  else if (reduceMotionQuery.addListener) reduceMotionQuery.addListener(onMotionEnvChange);
+  if (mobileSafeQuery.addEventListener) mobileSafeQuery.addEventListener('change', onMotionEnvChange);
+  else if (mobileSafeQuery.addListener) mobileSafeQuery.addListener(onMotionEnvChange);
   updateScrollState();
 })();
