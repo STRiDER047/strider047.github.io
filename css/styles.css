@@ -1114,7 +1114,7 @@ body #hero-stage{
   padding-block:8px;
   direction:ltr;
 }
-body #hero-stage .stage-orbit{left:50%;top:50%;pointer-events:none;z-index:1}
+body #hero-stage .stage-orbit{grid-column:2/3;grid-row:2/3;left:50%;top:50%;right:auto;bottom:auto;margin:0;pointer-events:none;z-index:1}
 body #hero-stage .stage-orbit.orbit-one{width:calc(var(--mob-orb) * 1.48);height:calc(var(--mob-orb) * 1.48)}
 body #hero-stage .stage-orbit.orbit-two{width:calc(var(--mob-orb) * 1.22);height:calc(var(--mob-orb) * 1.22)}
 body #hero-stage .stage-core{
