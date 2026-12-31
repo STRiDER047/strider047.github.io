@@ -648,8 +648,10 @@
     }
   }, { passive: true });
 
-  const MOBILE_CARD_SELECTOR = '.project-card, .skill-card, .story-card, .contact-grid';
+  const MOBILE_CARD_SELECTOR = '.section-heading, .contact-heading, .project-card, .skill-card, .story-card, .contact-grid';
+  const MOBILE_LASER_SELECTOR = '.hero .button-primary, .project-card';
   let mobileCardObserver = null;
+  let mobileLaserObserver = null;
 
   function getMobileCardObserver() {
     if (mobileCardObserver) return mobileCardObserver;
@@ -662,6 +664,29 @@
       });
     }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
     return mobileCardObserver;
+  }
+
+  function getMobileLaserObserver() {
+    if (mobileLaserObserver) return mobileLaserObserver;
+    mobileLaserObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.toggleAttribute('data-laser-offscreen', !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    return mobileLaserObserver;
+  }
+
+  function observeMobileLasers(root = document) {
+    if (!mobileSafeQuery.matches || reduceMotionQuery.matches || !('IntersectionObserver' in window)) return;
+    const targets = $$(MOBILE_LASER_SELECTOR, root);
+    if (root instanceof Element && root.matches(MOBILE_LASER_SELECTOR)) targets.unshift(root);
+    targets.forEach((node) => {
+      if (node.dataset.mobileLaserBound) return;
+      node.dataset.mobileLaserBound = 'true';
+      const rect = node.getBoundingClientRect();
+      node.toggleAttribute('data-laser-offscreen', rect.bottom <= 0 || rect.top >= window.innerHeight);
+      getMobileLaserObserver().observe(node);
+    });
   }
 
   function observeMobileCards(root = document) {
@@ -682,12 +707,18 @@
   function settleMobileCards() {
     if (reduceMotionQuery.matches) {
       $$('.mobile-enter:not(.is-entered)').forEach((node) => node.classList.add('is-entered'));
+      $$('[data-laser-offscreen]').forEach((node) => node.removeAttribute('data-laser-offscreen'));
       mobileCardObserver?.disconnect();
       mobileCardObserver = null;
+      mobileLaserObserver?.disconnect();
+      mobileLaserObserver = null;
     } else if (!mobileSafeQuery.matches) {
       $$('.mobile-enter').forEach((node) => node.classList.remove('mobile-enter', 'is-entered'));
+      $$('[data-laser-offscreen]').forEach((node) => node.removeAttribute('data-laser-offscreen'));
       mobileCardObserver?.disconnect();
       mobileCardObserver = null;
+      mobileLaserObserver?.disconnect();
+      mobileLaserObserver = null;
     }
   }
 
@@ -696,6 +727,7 @@
     if (mobileSafeQuery.matches) {
       nodes.forEach((node) => node.classList.add('is-visible'));
       observeMobileCards(root);
+      observeMobileLasers(root);
       return;
     }
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

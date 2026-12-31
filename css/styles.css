@@ -1051,7 +1051,7 @@ body .reveal,body.motion-ready .reveal:not(.is-visible){opacity:1!important;tran
 .mobile-aurora{display:block;position:fixed;inset:0;z-index:-4;pointer-events:none;background:#08070d url('../assets/aurora-mobile.jpg') center/cover no-repeat}
 #aurora-bg,.ambient,.starfield,.grain,.hero-aurora,.hero::before{display:none!important}
 body *,body *::before,body *::after{filter:none!important;mix-blend-mode:normal!important}
-.hero-name .word-reveal,.hero .sc-line,.button.button-primary::before,.project-card::after,.text-action.case-action::before{animation:none!important}
+.hero .sc-line{animation:none!important}
 }
 
 /* Step 8: mobile hero and nav fixes (mobile-safe profile only; desktop unchanged).
@@ -1255,4 +1255,15 @@ html[dir="rtl"] body #hero-stage :is(.orbit-node-apps,.orbit-node-data) .sphere-
 }
 @media(prefers-reduced-motion:reduce){
 body #hero-stage .float-chip,.hero .orb-halo,.hero .orb-core,.hero .orb-debris,.stage-orbit.orbit-one,.stage-orbit.orbit-two,.orbit-track,.scroll-cue span,.scroll-cue svg,.neural-art,.network-nodes circle,.phone-icon,.availability-pulse::after{animation:none!important}
+}
+
+/* Stage 5: mobile visible hero-name settle (no opacity:0, no blur) + off-screen laser pause.
+   Desktop and prefers-reduced-motion remain untouched. */
+@keyframes name-settle-mobile{from{transform:translate3d(0,12px,0)}to{transform:translate3d(0,0,0)}}
+@media(max-width:820px),(hover:none) and (pointer:coarse){
+.hero-name .word-reveal{opacity:1!important;filter:none!important;animation:name-settle-mobile .45s var(--ease) both!important;animation-delay:calc(var(--word-index,0) * 55ms)!important}
+.button.button-primary[data-laser-offscreen]::before,.project-card[data-laser-offscreen]::after,.project-card[data-laser-offscreen] .text-action.case-action::before{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){
+.hero-name .word-reveal{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}
 }
