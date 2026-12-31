@@ -2,6 +2,7 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobileSafe=matchMedia('(max-width:820px), (hover:none) and (pointer:coarse)').matches;
 const staticFrame=reduced;
+const step=mobileSafe?.04:.016;
 const dpr=()=>mobileSafe?Math.min(devicePixelRatio||1,2):(devicePixelRatio||1);
 function tile(cx,cy,w,h,lift,col){x.beginPath();x.moveTo(cx,cy-lift-h/2);x.lineTo(cx+w/2,cy-lift);x.lineTo(cx,cy-lift+h/2);x.lineTo(cx-w/2,cy-lift);x.closePath();x.fillStyle=col;x.fill();x.strokeStyle='rgba(181,140,255,.14)';x.stroke()}
 function draw(){x.clearRect(0,0,W,H);
@@ -15,7 +16,7 @@ for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){
  tile(cx,cy,tw*.94,th*.94,lift,`rgba(${120+wave*70},${85+wave*45},246,${a})`);
 }}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
-function loop(){raf=0;if(!inView||document.hidden)return;t+=.016;draw();raf=requestAnimationFrame(loop)}
+function loop(){raf=0;if(!inView||document.hidden)return;t+=step;draw();raf=requestAnimationFrame(loop)}
 function start(){if(!inView||document.hidden||raf)return;if(staticFrame){draw()}else{raf=requestAnimationFrame(loop)}}
 function size(){const r=c.parentElement.getBoundingClientRect(),scale=dpr();W=c.width=Math.round(r.width*scale);H=c.height=Math.round(r.height*scale);cols=Math.ceil(r.width/34);rows=9;if(staticFrame&&inView&&!document.hidden)draw()}
 size();addEventListener('resize',size);
