@@ -1226,7 +1226,8 @@ body #hero-stage :is(.orbit-node-ai,.orbit-node-frontend):not(.is-active) .spher
 html[dir="rtl"] body #hero-stage :is(.orbit-node-ai,.orbit-node-frontend):not(.is-active) .sphere-pill-header{width:auto}
 body #hero-stage :is(.orbit-node-ai,.orbit-node-frontend):not(.is-active) .chip-title,
 html[dir="rtl"] body #hero-stage :is(.orbit-node-ai,.orbit-node-frontend):not(.is-active) .chip-title{flex:0 1 auto}
-body #hero-stage .float-chip:not(.is-expanded) .sphere-pill-body{inline-size:0;max-inline-size:0;width:0;min-width:0}
+body #hero-stage .sphere-pill-body{inline-size:100%;max-inline-size:100%;width:100%;min-width:0;transition:grid-template-rows 240ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
+body #hero-stage :is(.orbit-node-ai,.orbit-node-frontend):not(.is-active) .sphere-pill-body{inline-size:0;max-inline-size:0;width:0;min-width:0}
 body #hero-stage .float-chip.is-expanded .sphere-pill-body{inline-size:100%;max-inline-size:100%;width:100%;min-width:0}
 body #hero-stage .sphere-pill-desc{
   min-width:0;
@@ -1237,6 +1238,7 @@ body #hero-stage .sphere-pill-desc{
   font-size:.69rem;
   line-height:1.4;
 }
+body #hero-stage :is(.orbit-node-ai,.orbit-node-frontend) .sphere-pill-desc{min-inline-size:min(302px,calc(100vw - 54px))}
 body #hero-stage .orbit-node-ai .float-chip.is-expanded,
 body #hero-stage .orbit-node-data .float-chip.is-expanded,
 body #hero-stage .orbit-node-frontend .float-chip.is-expanded,
